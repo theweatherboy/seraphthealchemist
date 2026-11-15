@@ -5,6 +5,9 @@ import matter from 'gray-matter';
 import Link from 'next/link';
 import { GrimoireArticle } from '@/data/grimoire';
 import GrimoireGrid from '@/components/grimoire/GrimoireGrid';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata('/grimoire', 'The Grimoire: Spiritual Teachings', 'Explore spiritual alchemy, mystical knowledge, and practices for reflection in the Grimoire of Seraph the Alchemist.');
 
 export default async function GrimoirePage() {
   const contentDir = path.join(process.cwd(), 'content/grimoire');

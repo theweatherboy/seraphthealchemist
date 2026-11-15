@@ -6,6 +6,9 @@ import SceneBackdrop from '@/components/visual/SceneBackdrop';
 import PortalLink from '@/components/ui/PortalLink';
 import styles from './earthly-home.module.css';
 import portals from './offerings.module.css';
+import { pageMetadata, SITE_URL } from '@/lib/seo';
+
+export const metadata = pageMetadata('/', 'Spiritual Guidance, Tarot & Healing', 'Explore tarot, oracle, astrology, energy healing, and spiritual teachings with Seraph the Alchemist. Find a session or explore the Grimoire.');
 
 const script = Italianno({ weight: '400', subsets: ['latin'], variable: '--font-sanctuary-script' });
 const portalArtwork = ['divination', 'healing', 'journeys', 'teachings', 'loom'];
@@ -19,6 +22,13 @@ const offerings = [
 
 export default function Home() {
   return <div className={styles.home + ' ' + script.variable}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'Seraph the Alchemist', publisher: { '@id': `${SITE_URL}/#person` } },
+        { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Seraph the Alchemist', url: `${SITE_URL}/about` },
+      ],
+    }).replace(/</g, '\\u003c') }} />
     <section className={styles.hero} aria-labelledby="sanctuary-title">
       <SceneBackdrop poster="/images/sanctuary-celestial-statue-v1.webp" scene="sanctuary" className={styles.heroArt} label="sanctuary" priority speed={.23} controlClassName={styles.motionControl} />
       <div className={styles.heroShade} />

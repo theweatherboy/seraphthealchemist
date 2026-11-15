@@ -67,7 +67,7 @@ const sections: LegalSection[] = [
     <p>External providers handle information under their own terms and privacy policies. We may also disclose information when reasonably necessary to comply with law, respond to valid legal process, protect people or the service, or resolve a dispute. We do not publish private account data as part of your testimony.</p>
   </> },
   { id: 'cookies', title: 'Cookies & browser storage', content: <>
-    <p>We do not currently use visitor analytics or advertising trackers on this website. Necessary hosting and security logs are separate from visitor analytics.</p>
+    <p>We use Vercel Web Analytics on the production website to understand visits, popular pages, referral sources, approximate location, and browser and device types. It does not use analytics cookies. Location is inferred from network information, not your device’s GPS. We do not send account profiles, birth details, form contents, or chat messages as analytics events. Account, sign-in, admin, and design-preview page views are excluded, and query strings and fragments are removed from recorded page URLs. Necessary hosting and security logs are separate from visitor analytics. See <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">Vercel’s analytics privacy information</a>.</p>
     <p>The site uses cookies to establish and maintain your sign-in session and protect the login process. Browser storage may also remember interface preferences, such as whether an introduction has been shown. Blocking or clearing authentication cookies can prevent sign-in or sign you out.</p>
     <p>Google and payment-provider pages may use their own cookies when you visit them. Their controls and policies apply on those pages.</p>
   </> },
@@ -89,5 +89,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function PrivacyPolicyPage() {
-  return <LegalDocument updated="October 21, 2026" title="Privacy Policy" introduction="Understand what you share, what stays private, and what appears when you publish a testimony." sections={sections} />;
+  return <LegalDocument updated="November 15, 2026" title="Privacy Policy" introduction="Understand what you share, what stays private, and what appears when you publish a testimony." sections={sections} />;
 }

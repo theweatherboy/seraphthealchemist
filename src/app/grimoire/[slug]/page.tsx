@@ -8,6 +8,15 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import { mdxComponents } from '@/components/mdx/MdxComponents';
 import KnowledgeGraph from '@/components/grimoire/KnowledgeGraph';
 import { GrimoireArticle } from '@/data/grimoire';
+import { pageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const files = fs.readdirSync(path.join(process.cwd(), 'content/grimoire'));
+  if (!files.includes(`${slug}.mdx`)) notFound();
+  const { data } = matter(fs.readFileSync(path.join(process.cwd(), 'content/grimoire', `${slug}.mdx`), 'utf8'));
+  return pageMetadata(`/grimoire/${encodeURIComponent(slug)}`, data.title, data.description);
+}
 
 export async function generateStaticParams() {
   const contentDir = path.join(process.cwd(), 'content/grimoire');

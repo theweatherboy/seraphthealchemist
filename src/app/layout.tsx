@@ -5,6 +5,7 @@ import "@/components/layout/sanctuary-interiors.css";
 import "@/components/layout/ethereal-glass.css";
 import "@/components/layout/midnight-interiors.css";
 import AppShell from "@/components/layout/AppShell";
+import VisitorAnalytics from '@/components/analytics/VisitorAnalytics';
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -24,7 +25,7 @@ const glassFont = Nunito_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.seraphthealchemist.com"),
-  title: "Seraph, The Alchemist | Seraph the Alchemist",
+  title: "Seraph the Alchemist | Spiritual Guidance & Readings",
   description: "An immersive digital temple for exploring consciousness, spirituality, mysticism, and the transformation of the self.",
   openGraph: {
     type: "website",
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppShell>
           {children}
         </AppShell>
+        {process.env.VERCEL_ENV === 'production' && <VisitorAnalytics />}
       </body>
     </html>
   );
