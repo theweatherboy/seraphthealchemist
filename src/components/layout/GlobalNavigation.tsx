@@ -62,7 +62,7 @@ export default function GlobalNavigation() {
       <span>Seraph<small>The Alchemist</small></span>
     </Link>
     <nav className={styles.primary} aria-label="Main navigation">
-      {primaryLinks.filter(([href]) => show(href)).map(([href, label]) => <Link href={href} key={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
+      {primaryLinks.filter(([href]) => show(href) && ['/', '/services', '/tiktok-live', '/reviews', '/contact'].includes(href)).map(([href, label]) => <Link href={href} key={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
     </nav>
     <div className={styles.actions}>
       {show('/tiktok-live') && <Link className={styles.mobileLive} href="/tiktok-live" aria-current={pathname === '/tiktok-live' ? 'page' : undefined}>TikTok LIVE</Link>}

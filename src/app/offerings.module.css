@@ -52,3 +52,17 @@
 }
 @media (prefers-reduced-motion: reduce) { .card,.action { transition: none; }.card:hover { transform: none; } }
 @media (forced-colors: active) { .card,.action { border-color: LinkText; }.caption h3 { color: LinkText; }.symbol { color: LinkText; } }
+
+/* Charcoal stone and lavender light from the sanctuary reference. */
+.section { background:radial-gradient(ellipse at 50% 95%,#6d586c33,transparent 65%),#363236; padding-top:30px; }
+.heading h2 { font-family:var(--font-inter),sans-serif; font-size:clamp(20px,2vw,31px); letter-spacing:.22em; }
+.grid { max-width:1120px; gap:28px; }
+.card { border-color:#ae93986b; background:linear-gradient(110deg,#67585c,#3b333b 35%,#62535e); box-shadow:inset 5px 5px 20px #211b25,0 8px 24px #221d2533; }
+.card::before { border-color:#b6a0aa44; }.card::after { color:#d8c4bc; }
+.art img { filter:saturate(.35); opacity:.68; }
+.art::after { background:linear-gradient(#bca1d01a,transparent 35%,#342b38cc 70%,#3a303ef5 100%); }
+.caption h3 { color:#f0e6f1; font-family:var(--font-inter),sans-serif; font-size:clamp(13px,1.1vw,17px); letter-spacing:.04em; }
+.symbol { color:#d7bfdb; }.action { color:#e8d8ed; border-color:#c5acbe88; }
+.ornament { color:#d9c4d7; }.furtherPaths { border-color:#c7adc133; }
+.card:hover { box-shadow:0 12px 32px #201b2780,0 0 24px #c6a1e226; }
+@media(max-width:650px) { .grid { gap:30px 20px; }.caption h3 { font-size:13px; }.heading h2 { letter-spacing:.13em; line-height:1.6; }.section { padding-top:12px; } }

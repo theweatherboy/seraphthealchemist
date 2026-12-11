@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Italianno } from 'next/font/google';
 import { ArrowRight, Moon, Sun, Compass, Triangle, Infinity as InfinityIcon, Sparkle } from 'lucide-react';
 import SceneBackdrop from '@/components/visual/SceneBackdrop';
 import PortalLink from '@/components/ui/PortalLink';
@@ -10,7 +9,6 @@ import { pageMetadata, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata('/', 'Spiritual Guidance, Tarot & Healing', 'Explore tarot, oracle, astrology, energy healing, and spiritual teachings with Seraph the Alchemist. Find a session or explore the Grimoire.');
 
-const script = Italianno({ weight: '400', subsets: ['latin'], variable: '--font-sanctuary-script' });
 const portalArtwork = ['divination', 'healing', 'journeys', 'teachings', 'loom'];
 const offerings = [
   { name: 'Divination', copy: 'Clarity through tarot, oracle, and astrology.', href: '/services#seer', icon: Moon },
@@ -21,7 +19,7 @@ const offerings = [
 ];
 
 export default function Home() {
-  return <div className={styles.home + ' ' + script.variable}>
+  return <div className={styles.home}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
@@ -30,7 +28,7 @@ export default function Home() {
       ],
     }).replace(/</g, '\\u003c') }} />
     <section className={styles.hero} aria-labelledby="sanctuary-title">
-      <SceneBackdrop poster="/images/sanctuary-celestial-statue-v1.webp" scene="sanctuary" className={styles.heroArt} label="sanctuary" priority speed={.23} controlClassName={styles.motionControl} />
+      <SceneBackdrop poster="/images/sanctuary-lavender-seraph-v1.webp" scene="sanctuary" className={styles.heroArt} label="sanctuary" priority speed={.23} controlClassName={styles.motionControl} />
       <div className={styles.heroShade} />
       <aside className={styles.marginNote} aria-hidden="true">Same<br />soul<br />more<br />magic<span>✦</span></aside>
       <div className={styles.heroCopy}>
@@ -38,12 +36,12 @@ export default function Home() {
         <h1 id="sanctuary-title">Sacred<br />knowledge</h1>
         <p className={styles.script}>for a More Aligned You</p>
         <p className={styles.description}>Ancient wisdom. Modern tools.<br />A sanctuary for multi-dimensional souls where the mystical meets the practical, and your soul’s wisdom finds a home in the here and now.</p>
-        <Link className={styles.button} href="/explore">Explore the path <ArrowRight size={19} strokeWidth={1} /></Link>
+        <Link className={styles.button} href="#offerings">Explore the offerings <ArrowRight size={19} strokeWidth={1} /></Link>
         <div className={styles.values}>
-          <span><Triangle strokeWidth={1} />Heal</span>
+          <span><Moon strokeWidth={1} />Heal</span>
           <span><Sun strokeWidth={1} />Align</span>
           <span><Sparkle strokeWidth={1} />Evolve</span>
-          <span><Compass strokeWidth={1} />Belong</span>
+          <span><InfinityIcon strokeWidth={1} />Belong</span>
         </div>
         <div className={styles.moonOrnament} aria-hidden="true"><span />☽ ☽ ● ☾ ☾<span /></div>
       </div>
@@ -69,7 +67,7 @@ export default function Home() {
     </section>
     <section className={styles.vision} aria-labelledby="vision-title">
       <div className={styles.visionArt} aria-hidden="true">
-        <Image src="/images/ethereal-cosmic-harmony-clean-v2.webp" alt="" fill sizes="100vw" />
+        <Image src="/images/sanctuary-lavender-seraph-v1.webp" alt="" fill sizes="100vw" />
       </div>
       <div className={styles.visionShade} />
       <div className={styles.visionCopy}>
@@ -78,6 +76,12 @@ export default function Home() {
         <p className={styles.script}>Within and Without</p>
         <p className={styles.description}>I believe in a world where spiritual wisdom and everyday life exist in harmony — not as an escape, but as a return. And where your soul’s gifts are meant to be lived, not just explored.</p>
         <Link href="/about" className={styles.button}>Learn more <ArrowRight size={19} strokeWidth={1} /></Link>
+      </div>
+      <div className={styles.booking}>
+        <p className={styles.eyebrow}>Book a reading</p>
+        <h2>Begin your<br />next chapter</h2>
+        <p className={styles.description}>Personalized readings, healing, and guidance to help you align, integrate, and move forward with clarity.</p>
+        <Link href="/services" className={styles.button}>Book a reading <ArrowRight size={19} strokeWidth={1} /></Link>
       </div>
       <footer className={styles.footer}>
         <Link href="/" className={styles.wordmark}>Seraph<small>The Alchemist</small></Link>
