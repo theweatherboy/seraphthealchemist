@@ -139,3 +139,30 @@
 .page :is(.submit,.searchCity,.savedActions button,.saveButton,.moreTransits,.transitControls button) { background:linear-gradient(115deg,#dfcaed,#b99ace); color:#302239; border-color:#e3c7f4; }
 .page .placeOptions button { color:#f2e1fa; border-color:#b38acc33; }.page .placeOptions button:hover,.page .placeOptions button[aria-selected=true] { background:#75508e; }
 .page .glyph,.page .events .transitMark { color:#e1b6f9; border-color:#caa1df66; }.page .error { color:#ffbdcb; }
+
+.forecastChoice { grid-column:1/-1; display:grid; gap:8px; color:#ded0e6; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.forecastChoice select { width:100%; min-height:46px; padding:0 13px; border:1px solid #c8a5dc66; border-radius:12px; color:#f2e1fa; background:#382d43ee; font-size:13px; letter-spacing:normal; text-transform:none; }
+.forecastChoice select:focus { outline:2px solid #e1b6f9; outline-offset:2px; }
+.monthlySection { margin-top:68px; }
+.monthlySection .sectionTitle { margin-bottom:22px; }
+.monthlySection .sectionTitle>p:last-child { max-width:680px; margin:0 auto; line-height:1.65; }
+.outlookSummary,.monthCard { border:1px solid #c8a5dc66; border-radius:22px; background:linear-gradient(125deg,#5b4865d9,#382d43ee); box-shadow:var(--pearl-shadow); backdrop-filter:blur(24px); color:#ded0e6; }
+.outlookSummary { max-width:800px; margin:0 auto 14px; padding:20px 22px; }
+.outlookSummary .eyebrow { color:#e1b6f9; }
+.outlookSummary p:last-child { margin:8px 0 0; font-size:13px; line-height:1.7; }
+.monthGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+.monthCard { min-width:0; padding:21px; }
+.monthCard h3 { margin:7px 0 12px; color:#f1def9; font:22px var(--font-cinzel),serif; }
+.monthCard>p { margin:10px 0; color:#ded0e6; font-size:12px; line-height:1.7; }
+.monthCard .monthNumber { color:#e1b6f9; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.monthCard .monthSky { padding:11px 12px; border:1px solid #c8a5dc55; border-radius:12px; background:#ffffff0a; color:#f1def9; }
+.monthCard strong,.reflection>strong { color:#f1def9; }
+.reflection { margin-top:16px; padding-top:13px; border-top:1px solid #c8a5dc55; }
+.reflection>strong { display:block; margin-top:9px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+.reflection p { margin:5px 0 10px; color:#ded0e6; font-size:12px; line-height:1.65; }
+.exactDetails { margin-top:42px; }
+.exactDetails>summary { width:max-content; max-width:100%; margin-inline:auto; padding:12px 18px; border:1px solid #c8a5dc66; border-radius:999px; color:#f1def9; background:#493a55c9; font-size:12px; text-align:center; cursor:pointer; }
+.exactDetails>summary:hover,.exactDetails[open]>summary { background:#644d75; }
+.exactDetails .forecastSection { margin-top:30px; }
+@media(max-width:850px) { .monthGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:580px) { .monthGrid { grid-template-columns:1fr; }.forecastChoice { grid-column:auto; }.monthCard { padding:18px; } }

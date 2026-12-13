@@ -16,6 +16,7 @@ type NatalChart = {
   partOfFortune?: { lon: number; signIndex: number; sign: string; degInSign: number; house: number };
 };
 type Transit = { kind: 'aspect'; date: string; exactAt: string; body: string; target: string; aspect: string; exactness: number; significance: string; phase: string };
+type MonthlySky = { key: string; sampleDate: string; positions: { body: string; sign: string; house: number | null; retrograde: boolean }[] };
 
 const GEO_API = 'https://api.cosmyday.com';
 const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -56,6 +57,38 @@ function addMonths(date: Date, months: number) {
 }
 
 function isoDate(date: Date) { return date.toISOString().slice(0, 10); }
+
+function houseForLongitude(longitude: number, cusps: number[]) {
+  const position = normalize(longitude);
+  for (let index = 0; index < cusps.length; index += 1) {
+    const start = normalize(cusps[index]);
+    const end = normalize(cusps[(index + 1) % cusps.length]);
+    const span = normalize(end - start);
+    if (normalize(position - start) < span || span === 0) return index + 1;
+  }
+  return null;
+}
+
+function monthlySky(chart: NatalChart, start: Date, end: Date): MonthlySky[] {
+  const records: MonthlySky[] = [];
+  let monthStart = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+  while (monthStart < end) {
+    const nextMonth = new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 1));
+    const spanStart = Math.max(start.getTime(), monthStart.getTime());
+    const spanEnd = Math.min(end.getTime(), nextMonth.getTime());
+    if (spanEnd > spanStart) {
+      const sample = new Date(spanStart + Math.floor((spanEnd - spanStart) / 2));
+      const positions = MOVING_BODIES.filter(item => item.name !== 'Moon').map(item => {
+        const longitude = longitudeOf(item.body, sample);
+        const nextLongitude = longitudeOf(item.body, new Date(sample.getTime() + 86400000));
+        return { body: item.name, sign: SIGNS[Math.floor(normalize(longitude) / 30)], house: houseForLongitude(longitude, chart.cusps), retrograde: signedAngle(nextLongitude - longitude) < 0 };
+      });
+      records.push({ key: `${monthStart.getUTCFullYear()}-${String(monthStart.getUTCMonth() + 1).padStart(2, '0')}`, sampleDate: isoDate(sample), positions });
+    }
+    monthStart = nextMonth;
+  }
+  return records;
+}
 
 async function searchPlaces(query: string): Promise<Place[]> {
   const key = query.toLocaleLowerCase();
@@ -176,7 +209,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  let body: { date?: string; time?: string; place?: { label?: string; lat?: number; lon?: number } };
+  let body: { date?: string; time?: string; months?: number; place?: { label?: string; lat?: number; lon?: number } };
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Enter your birth details to continue.' }, { status: 400 }); }
 
   const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(body.date ?? '');
@@ -216,13 +249,15 @@ export async function POST(request: Request) {
     if (chart.partOfFortune) {
       chart.planets = { ...chart.planets, PartOfFortune: { ...chart.partOfFortune, lat: 0, dist: 0, speed_lon: 0, retrograde: false, house: chart.partOfFortune.house, dignity: 'neutral' } };
     }
+    const months = body.months === 3 ? 3 : 12;
     const from = new Date();
-    const to = addMonths(from, 12);
+    const to = addMonths(from, months);
     const transits = calculateTransits(chart, from, to, timezone);
+    const skyByMonth = monthlySky(chart, from, to);
     const houseCusps = chart.cusps.map((cusp, index) => ({ house: index + 1, position: zodiac(cusp) }));
 
     return NextResponse.json({
-      chart, transits, place: city, from: isoDate(from), to: isoDate(to), timezone, houseCusps,
+      chart, transits, place: city, from: isoDate(from), to: isoDate(to), timezone, houseCusps, months, monthlySky: skyByMonth,
       transitSource: 'Astronomy Engine', natalSource: 'CosmyDay', geocodeSource: 'CosmyDay',
     }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
