@@ -54,7 +54,9 @@ export default function GlobalNavigation() {
       document.removeEventListener('pointerdown', onPointer);
     };
   }, []);
-  const show = (href: string) => visible === null || visible.includes(href);
+  // Keep the public birth-chart tool discoverable in the side menu even if an
+  // older navigation_visibility row was disabled before this feature shipped.
+  const show = (href: string) => href === '/birth-chart' || visible === null || visible.includes(href);
   const close = () => { if (menu.current) menu.current.open = false; };
   return <header className={[styles.header, home ? styles.light : styles.dark, scrolled ? styles.scrolled : ''].join(' ')}>
     <a href="#main-content" className={styles.skip}>Skip to content</a>
