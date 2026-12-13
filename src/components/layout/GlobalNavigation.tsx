@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Menu } from 'lucide-react';
+import { ArrowRight, Menu, X, ChevronRight } from 'lucide-react';
+import ChakraGlyph from '@/components/chakras/ChakraGlyph';
 import { chakraNavigation } from '@/data/realms';
 import styles from './navigation.module.css';
 
@@ -75,12 +76,13 @@ export default function GlobalNavigation() {
           menu.current?.querySelector('summary')?.focus();
         }
       }}>
-        <summary aria-label="Open navigation menu"><Menu size={21} strokeWidth={1.5} /></summary>
+        <summary aria-label="Toggle navigation menu"><Menu className={styles.menuIcon} size={21} strokeWidth={1.5} /><X className={styles.closeIcon} size={21} strokeWidth={1.5} /></summary>
         <nav className={styles.dropdown} aria-label="Additional navigation" onClick={close}>
+          <div className={styles.menuBrand}><Image src="/seraph-golden-logo-v1.png" width={30} height={42} alt="" /><span>Seraph<small>The Alchemist</small></span></div>
           {primaryLinks.filter(([href]) => show(href)).map(([href, label]) => <Link className={styles.mobileLink} href={href} key={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
           <div className={styles.chakraMenu} role="group" aria-label="Chakras">
-            <p>Explore the chakras</p>
-            {chakraNavigation.map(chakra => <Link href={`/chakras/${chakra.slug}`} key={chakra.slug} prefetch={false} aria-current={pathname === `/chakras/${chakra.slug}` ? 'page' : undefined}><span style={{ backgroundColor: chakra.color }} aria-hidden="true" />{chakra.name}</Link>)}
+            <Link className={styles.chakraOverview} href="/chakras">Explore the chakras <ArrowRight size={14} /></Link>
+            {chakraNavigation.map((chakra, index) => <Link href={`/chakras/${chakra.slug}`} key={chakra.slug} prefetch={false} aria-current={pathname === `/chakras/${chakra.slug}` ? 'page' : undefined}><span style={{ color: chakra.color }} className={styles.chakraGlyph}><ChakraGlyph index={index} /></span>{chakra.name}<ChevronRight className={styles.chakraArrow} size={13} /></Link>)}
           </div>
           {extraLinks.filter(([href]) => show(href)).map(([href, label]) => <Link href={href} key={href} prefetch={href === '/account' ? false : undefined} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
         </nav>

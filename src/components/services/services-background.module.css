@@ -1,0 +1,52 @@
+.page { isolation: isolate; }
+
+:global(.sanctuary-interiors.parchment-site[data-folio]) :global(#main-content):has(.page)::after {
+  display: none;
+}
+
+.offerings {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(-128px -100vw -80px);
+}
+
+.offerings::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/images/crystal-temple-six-deities-v2.webp') center / cover no-repeat;
+}
+
+.categoryHeading {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.categoryHeading::before {
+  content: '';
+  position: absolute;
+  inset: -22px -42px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #fff4d9eb 0%, #fff0cfc7 35%, #ffe8ba66 60%, transparent 76%);
+  filter: blur(13px);
+}
+
+.categoryHeading > :is(h2, p) {
+  text-shadow: 0 0 8px #fff5df, 0 0 18px #ffe8b8;
+}
+
+@media (max-width: 600px) {
+  .categoryHeading::before { inset-inline: -18px; }
+}
+
+@media print {
+  .categoryHeading::before { display: none; }
+  .categoryHeading > :is(h2, p) { text-shadow: none; }
+  .offerings::before { display: none; }
+}

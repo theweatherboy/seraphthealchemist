@@ -7,9 +7,11 @@ export const liveOfferings = [
 ] as const;
 
 export const liveRequestOfferings = [
+  { id: 'general', title: 'General read' },
+  { id: 'akashic', title: 'Akashic reading' },
   { id: 'tarot_oracle', title: 'Tarot / oracle reading' },
   { id: 'healing', title: 'Healing' },
-  { id: 'cleanse', title: 'Cleanse' },
+  { id: 'cleanse', title: 'Mini cleanse' },
   { id: 'psychic', title: 'Psychic reading' },
   { id: 'mediumship', title: 'Mediumship' },
 ] as const;
@@ -32,4 +34,4 @@ export type LiveEntry = {
   created_at: string; acknowledged_at: string; terms_version: string; privacy_version: string;
   source: 'visitor' | 'admin'; entered_by: string | null;
 };
-export type LiveFormState = { ok: boolean; message: string; payment?: string };
+export type LiveFormState = { ok: boolean; message: string; payment?: string; paymentUrl?: string };

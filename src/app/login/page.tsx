@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import SubmitButton from '@/components/auth/SubmitButton';
 import { signInWithGoogle } from './actions';
 import { authReturnPath } from '@/lib/auth-return';
+import '@/app/account/account-layout.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Sign in | Seraph, The Alchemist', robots: { index: false, follow: false } };
@@ -18,7 +19,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     const { data } = await client.auth.getUser();
     if (data.user) redirect(authReturnPath(params.next));
   }
-  return <section className="account-page"><div className="account-panel">
+  return <section className="account-page account-login account-aligned"><div className="account-panel">
     <p className="eyebrow">Your place in the sanctuary</p>
     <h1>Welcome back</h1>
     <p>Sign in to create or return to your account. Your journey stays with you.</p>

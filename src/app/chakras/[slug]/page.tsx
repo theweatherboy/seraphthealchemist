@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ChakraAtmosphere from '@/components/chakras/ChakraAtmosphere';
+import ChakraGlyph from '@/components/chakras/ChakraGlyph';
 import { chakras, chakraContext, findChakra } from '@/data/chakras';
 import styles from './chakra.module.css';
 
@@ -33,8 +34,9 @@ export default async function ChakraPage({ params }: Props) {
   return (
     <article className={styles.page} style={{ '--chakra-color': chakra.color, '--chakra-art': `url('/images/chakras/${chakra.slug}-v2.webp')` } as CSSProperties}>
       <ChakraAtmosphere realmId={chakra.realmId} />
-      <Link href="#chakra-paths" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> All nine paths</Link>
+      <Link href="/chakras" className={styles.back}><ArrowLeft size={15} aria-hidden="true" /> All nine paths</Link>
       <header className={styles.header}>
+        <div className={styles.chakraEmblem}><ChakraGlyph index={chakras.indexOf(chakra)} /></div>
         <p className="eyebrow">{String(chakra.number).padStart(2, '0')} / {chakra.realmName} realm</p>
         <h1>{chakra.name} <span>chakra</span></h1>
         <p className={styles.affirmation}>{affirmations[chakras.indexOf(chakra)]}</p>

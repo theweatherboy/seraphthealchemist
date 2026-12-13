@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:accounts": "node --test tests/accounts.test.mjs tests/public-review-services.test.mjs tests/guest-reviews.test.mjs tests/service-catalog.test.mjs tests/booking-preferences.test.mjs tests/tiktok-live.test.mjs",
+    "test:stripe": "node --test tests/stripe-live.test.mjs tests/live-menu.test.mjs",
     "test:auth": "node --test tests/auth-http.test.mjs"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "^0.0.1",
+    "stripe": "^23.3.0",
     "tailwind-merge": "^3.6.0",
     "three": "^0.185.1"
   },

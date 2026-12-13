@@ -1,0 +1,36 @@
+.studio { position: relative; min-height: 100vh; padding: 110px max(24px, calc((100vw - 1440px) / 2)) 80px; background: #100e19; color: #eee5dc; font-family: var(--font-inter), sans-serif; }
+.studio .header { max-width: 720px; margin-bottom: 32px; }
+.studio a { color: #cbbbd9; font-size: 13px; }
+.studio .eyebrow { color: #c4a77c; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; margin: 22px 0 10px; }
+.studio h1 { color: #fff0df; font-size: clamp(32px, 4vw, 54px); font-family: var(--font-cinzel), serif; line-height: 1.2; margin: 0 0 15px; }
+.studio p { color: #bfb6c7; line-height: 1.7; font-size: 14px; }
+.workspace { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; }
+.studio button, .studio select { font: inherit; font-size: 12px; color: #e9dfed; border: 1px solid #51445f; background: #211b2c; border-radius: 8px; min-height: 44px; padding: 10px 14px; cursor: pointer; }
+.studio button:hover { background: #35283f; }
+.studio button:focus-visible, .studio select:focus-visible, .studio a:focus-visible { outline: 2px solid #edc990; outline-offset: 4px; }
+.studio button:disabled { opacity: .35; cursor: default; }
+.versions { display: flex; flex-direction: column; gap: 8px; }
+.versions button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 16px 12px; background: transparent; border-color: #322a3d; }
+.versions button[aria-pressed=true] { background: #302338; border-color: #c3a67b; }
+.number { font-size: 11px; color: #c3a67b; }
+.versions strong { display: block; font-weight: 500; font-size: 13px; }
+.versions small { display: block; color: #b5a5bd; font-size: 10px; margin-top: 6px; }
+.viewer { min-width: 0; }
+.toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar label { font-size: 12px; color: #c9bdce; margin-right: auto; }
+.toolbar select { margin-left: 10px; }
+.stage { position: relative; isolation: isolate; height: clamp(360px, 53vw, 590px); overflow: hidden; border: 1px solid #4d3c5e; border-radius: 16px; background: #090c18; }
+.stage[data-background=artwork] { background: #141323 url('/images/sanctuary-moonlit-extended-v1.png') center / cover; }
+.stage[data-background=paper] { background: #ece1cd; }
+.effect, .backdrop { position: absolute; inset: 0; }
+.stageHint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); border-radius: 24px; padding: 8px 14px; color: #eadfeb; background: #100e19c9; font-size: 10px; white-space: nowrap; pointer-events: none; }
+.details { display: flex; gap: 20px; justify-content: space-between; align-items: center; padding: 0 0 16px; }
+.details h2 { color: #f2e8df; font-size: 25px; font-family: var(--font-cinzel), serif; margin: 0 0 8px; }
+.details p { margin-bottom: 0; max-width: 560px; }
+.studio .favorite { flex-shrink: 0; color: #f4d7a5; border-color: #a68a61; }
+.bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #352b40; }
+.bottom span { color: #a596ad; font-size: 11px; }
+.studio .notice { font-size: 12px; margin: 18px 0 8px; color: #e3c997; }
+.studio .footnote { font-size: 11px; color: #9f90aa; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; }.versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }.details { flex-wrap: wrap; } }
+@media (max-width: 600px) { .studio { padding: 95px 16px 60px; }.versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }.versions button { padding: 12px 8px; gap: 6px; }.toolbar label { width: 100%; }.stage { height: 430px; }.details h2 { font-size: 22px; } }

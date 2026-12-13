@@ -4,6 +4,12 @@ import type { LiveEntry } from '@/lib/tiktok-live';
 export type Database = {
   public: {
     Tables: {
+      live_menu: {
+        Row: { id: string; title: string; price: number; duration_minutes: number | null; note: string; sort_order: number };
+        Insert: { id: string; title: string; price: number; duration_minutes?: number | null; note?: string; sort_order: number };
+        Update: { title?: string; price?: number; duration_minutes?: number | null; note?: string };
+        Relationships: [];
+      };
       tiktok_live_queue: { Row: LiveEntry; Insert: never; Update: { status?: 'waiting' | 'completed' | 'removed'; payment_status?: 'unverified' | 'verified'; donated_amount?: number; payment_method?: string }; Relationships: [] };
       birth_profiles: {
         Row: { user_id: string; birth_date: string; birth_time: string; place_label: string; latitude: number; longitude: number; timezone: string; storage_consent: boolean; consent_version: string; consent_granted_at: string; updated_at: string };
@@ -105,6 +111,7 @@ export type Database = {
       };
     };
     Functions: {
+      record_live_stripe_payment: { Args: { stripe_event_id: string; stripe_session_id: string; live_request_id: string; amount_cents: number; payment_currency: string }; Returns: string };
       submit_tiktok_live: { Args: { request_id: string; contact_name: string; contact_email: string; selected_services: string[]; extra_time: boolean; selected_payment: string; payment_reference: string; accepted_terms: boolean; accepted_privacy: boolean; confirmed: boolean; entry_source?: string }; Returns: string };
       join_tiktok_live: { Args: { request_id: string; first_name: string; last_name: string; selected_payment: string; accepted_terms: boolean; accepted_privacy: boolean; entry_source?: string }; Returns: string };
       join_tiktok_live_offerings: { Args: { request_id: string; first_name: string; last_name: string; selected_payment: string; accepted_terms: boolean; accepted_privacy: boolean; selected_offerings: string[]; entry_source?: string }; Returns: string };

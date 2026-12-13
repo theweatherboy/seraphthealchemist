@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send } from 'lucide-react';
+import { Send, ArrowRight, CalendarDays, Flower2, Mail } from 'lucide-react';
 import { useScrollNavigation } from '@/hooks/useScrollNavigation';
 import SceneBackdrop from '@/components/visual/SceneBackdrop';
 
@@ -25,9 +25,10 @@ export default function ContactPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="max-w-2xl w-full text-center"
+        className="contact-layout w-full text-center"
       >
         <header className="folio-opening">
+        <p className="eyebrow">Connect / Book / Inquire</p>
         <h1 className="font-arcane text-5xl md:text-7xl text-seraphic-gold mb-6 drop-shadow-[0_0_15px_rgba(212,175,55,0.5)]">
           Begin Your Journey
         </h1>
@@ -36,9 +37,23 @@ export default function ContactPage() {
         </p>
         </header>
 
-        <section className="contact-glass-stage" aria-label="Contact Seraph">
+        <nav className="contact-intents" aria-label="How can I help?">
+          <a href="#book-service"><Flower2 aria-hidden="true" />Book a service</a>
+          <a href="#send-message" onClick={() => setFormData(current => ({ ...current, intent: 'question' }))}><Mail aria-hidden="true" />General inquiry</a>
+          <a href="#send-message" onClick={() => setFormData(current => ({ ...current, intent: 'collaborate' }))}><Send aria-hidden="true" />Collaborate</a>
+        </nav>
+        <div className="contact-columns">
+        <section data-solar-card className="contact-booking" id="book-service">
+          <Flower2 size={54} strokeWidth={.8} />
+          <h2>Book a service</h2><p>Find a reading, healing session, or guided journey that meets you where you are.</p>
+          <div className="booking-steps"><p><span>01</span>Explore the offerings</p><p><span>02</span>Choose your session</p><p><span>03</span>Request your preferred date and time</p></div>
+          <Link href="/services" className="lavender-button">Choose a service <ArrowRight size={18} /></Link>
+          <Link href="/account" prefetch={false} className="contact-account"><CalendarDays size={16} />Manage your existing bookings</Link>
+        </section>
+        <section data-solar-card className="contact-glass-stage" id="send-message" aria-label="Contact Seraph">
         <SceneBackdrop scene="vision" className="contact-silk" label="contact silk" speed={.15} controlClassName="contact-silk-control" />
         <form action="https://formsubmit.co/seraphthealchemist@gmail.com" method="POST" className="contact-glass parchment-panel text-left space-y-6">
+          <h2>Send a message</h2>
           <input type="hidden" name="_subject" value="New inquiry — Seraph, The Alchemist" />
           <input type="hidden" name="_template" value="table" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -96,11 +111,12 @@ export default function ContactPage() {
             className="w-full py-4 bg-seraphic-gold text-obsidian font-arcane text-xl rounded-xl hover:bg-moon-ivory transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.3)]"
           >
             <Send size={20} />
-            <span>SEND INTO THE ETHER</span>
+            <span>Send message</span>
           </button>
         <p className="text-sm text-muted">Your message is processed by FormSubmit and sent to Seraph. Read our <Link className="underline" href="/privacy-policy">Privacy Policy</Link>. You can also email <a className="underline" href="mailto:seraphthealchemist@gmail.com">seraphthealchemist@gmail.com</a>.</p>
         </form>
         </section>
+        </div>
       </motion.div>
     </div>
   );

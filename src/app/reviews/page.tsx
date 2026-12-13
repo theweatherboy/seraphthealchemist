@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
-import TestimonyGroups, { type PublicReview, type TestimonyGroup } from '@/components/reviews/TestimonyGroups';
+import { type PublicReview, type TestimonyGroup } from '@/components/reviews/TestimonyGroups';
+import TestimonyGallery from '@/components/reviews/TestimonyGallery';
+import styles from './reviews.module.css';
 import StarChoice from '@/components/reviews/StarChoice';
 import SubmitButton from '@/components/auth/SubmitButton';
 import { submitGuestReview } from './actions';
@@ -62,12 +64,18 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
     }
   }
   return (
-    <section className="reviews-page">
-      <div className="reviews-header folio-opening">
+    <section className={styles.page}>
+      <div className={styles.opening}>
         <p className="eyebrow">Words from the weave</p>
         <h1>Testimonies</h1>
         <p>Reflections from people who have walked a path with Seraph.</p>
       </div>
+      {groups.length > 0 && <TestimonyGallery groups={groups} />}
+      {unavailable && <div className={styles.empty} role="status">Some testimonies could not be loaded. Please try again shortly.</div>}
+      {!unavailable && !groups.length && <div className={styles.empty}><p>Testimonies are being gathered.</p><Link href="/contact">Begin a session</Link></div>}
+      <div className={styles.invitation}><span>Every path has a story.</span><a href="#share-your-experience">Share yours ↓</a></div>
+      <details data-solar-card className={styles.submission} id="share-your-experience" open={Boolean(params.submitted || params.error)}>
+        <summary><span>Share your experience</span><span>Leave a testimony +</span></summary>
       <section id="leave-a-review" className="guest-review-panel" aria-labelledby="leave-a-review-title">
         <p className="eyebrow">Share your experience</p><h2 id="leave-a-review-title">Leave a review</h2>
         <p>No account is needed. Your review appears here only after Seraph approves it.</p>
@@ -84,10 +92,8 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
           <SubmitButton pendingLabel="Submitting…">Submit for approval</SubmitButton>
         </form>
       </section>
-      {unavailable ? <div className="reviews-empty" role="status">Testimonies could not be loaded. Please try again shortly.</div>
-        : groups.length ? <TestimonyGroups groups={groups} />
-        : <div className="reviews-empty"><p>Testimonies are being gathered.</p><Link href="/contact">Begin a session</Link></div>}
-      <div className="reviews-footer">
+      </details>
+      <div className={styles.footer}>
         <Link href="/account">View your account</Link>
         <Link href="/">Return to the sanctuary</Link>
       </div>

@@ -6,14 +6,14 @@ import SubmitButton from '@/components/auth/SubmitButton';
 import LiveForm from './LiveForm';
 import styles from './tiktok-live.module.css';
 
-export default function LiveAccess({ signedIn }: { signedIn: boolean }) {
+export default function LiveAccess({ signedIn, offerings }: { signedIn: boolean; offerings: { id: string; title: string }[] }) {
   const [guest, setGuest] = useState(false);
   if (signedIn || guest) return <>
     <p className={styles.accessStatus}>{signedIn ? 'Continuing with your account' : 'Continuing as a guest'}{!signedIn && <button type="button" onClick={() => setGuest(false)}>Change</button>}</p>
-    <LiveForm />
+    <LiveForm offerings={offerings} />
   </>;
 
-  return <section className={styles.paymentPanel} aria-labelledby="live-access-heading">
+  return <section data-solar-card className={styles.paymentPanel} aria-labelledby="live-access-heading">
     <h2 id="live-access-heading">How would you like to continue?</h2>
     <p className={styles.paymentNote}>Sign in or create an account with Google, or continue as a guest.</p>
     <div className={styles.accessActions}>

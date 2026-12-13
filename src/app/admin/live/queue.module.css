@@ -1,22 +1,50 @@
-.toolbar, .tabs, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-block: 20px; }
-.tabs a { padding: 10px 18px; border: 1px solid #b99a6b66; border-radius: 999px; }
-.tabs a[aria-current] { background: #e8d8ba; font-weight: 700; }
-.entries { display: grid; gap: 20px; }
-.birthDetails { margin-block: 18px; padding: 16px; border: 1px solid #b99a6b66; border-radius: 12px; }
-.birthDetails dl { display: grid; gap: 12px; margin: 12px 0 0; }
-.birthDetails dt { font-size: 12px; opacity: .75; }
-.birthDetails dd { margin: 4px 0 0; }
-.paymentEditor { margin-block: 20px; }
-.paymentFields { display: flex; flex-wrap: wrap; gap: 16px; }
-.paymentFields label { display: flex; flex-direction: column; gap: 8px; flex: 1 1 180px; }
-.paymentFields input, .paymentFields select { width: 100%; padding: 12px; border: 1px solid #b99a6b88; border-radius: 10px; font: inherit; background: #fffaf0; color: #453626; }
-.entries article { overflow-wrap: anywhere; }
-.heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
-.heading h2 { margin: 0; }
-.total { font-size: 26px; text-align: right; flex-shrink: 0; }
-.total small { display: block; font-size: 12px; font-weight: 400; }
-.items { list-style: none; padding: 0; margin-block: 18px; }
-.items li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #b99a6b33; }
-.manual { margin-block: 22px; }
-.manual summary { cursor: pointer; font-size: 19px; font-weight: 700; }
-@media (max-width: 500px) { .heading { flex-direction: column; } .total { text-align: left; } }
+.queue { min-width:0; color:#f2e8f5; text-align:left; line-height:1.6; }
+.toolbar, .tabs { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block:20px; }
+.queue .toolbar a { color:#ead2fa; text-decoration:underline; text-underline-offset:4px; }
+.queue .tabs a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border:1px solid #c9abd67a; border-radius:999px; color:#e7daee; background:#352b40; }
+.queue .tabs a[aria-current] { background:#dec5ee; color:#302239; font-weight:700; }
+.entries { display:grid; gap:24px; min-width:0; }
+.queue .entries article { min-width:0; text-align:left; overflow-wrap:anywhere; padding:clamp(18px,3vw,28px); }
+.entries article > p { margin-block:14px; }
+.heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:18px; }
+.heading > div { min-width:0; }
+.heading h2 { margin:0; line-height:1.4; }
+.heading p { margin:6px 0 0; }
+.total { max-width:220px; font-size:26px; line-height:1.35; text-align:right; color:#f4e5fb; font-variant-numeric:tabular-nums; }
+.total small { display:block; margin-top:5px; font-size:12px; line-height:1.5; font-weight:400; color:#d6c5df; }
+.birthDetails { margin-block:20px; padding:18px; border:1px solid #c9abd655; border-radius:12px; background:#30263899; }
+.birthDetails dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; margin:12px 0 0; }
+.birthDetails dl > div { min-width:0; }
+.birthDetails dt { font-size:12px; color:#d6c5df; }
+.birthDetails dd { margin:4px 0 0; color:#f2e8f5; }
+.paymentEditor { margin-block:24px; padding-top:22px; border-top:1px solid #c9abd655; }
+.paymentFields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; gap:16px; }
+.queue .paymentFields label { display:grid; gap:8px; min-width:0; margin:0; text-align:left; color:#e8d9f0; font-size:13px; line-height:1.5; }
+.queue .paymentFields :is(input,select) { display:block; box-sizing:border-box; width:100%; min-width:0; height:48px; margin:0; padding:10px 12px; border:1px solid #c9abd67a; border-radius:10px; font:inherit; font-size:16px; line-height:1.5; text-align:left; color:#f7eefb; -webkit-text-fill-color:currentColor; background:#2d2436; color-scheme:dark; }
+.queue .paymentFields input::placeholder { color:#c7b4d3; opacity:1; }
+.queue .paymentFields option { background:#2d2436; color:#f7eefb; }
+.actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); align-items:stretch; gap:12px; margin-block:18px; }
+.actions form { display:flex; min-width:0; margin:0; }
+.queue .actions button, .queue .toolbar button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:12px 18px; font:inherit; font-size:13px; line-height:1.4; text-align:center; white-space:normal; color:#302239; -webkit-text-fill-color:currentColor; background:linear-gradient(115deg,#e4cef1,#bea2d1); border:1px solid #e0c2f2; }
+.queue .actions button { width:100%; height:100%; }
+.queue .toolbar button { width:auto; flex:0 0 auto; }
+.queue button:disabled { cursor:wait; opacity:.75; }
+.items { list-style:none; padding:0; margin-block:16px; }
+.items li { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:8px 0; border-bottom:1px solid #c9abd633; }
+.items li > span { min-width:0; }
+.items li > strong { flex-shrink:0; }
+.manual { margin-block:22px; }
+.queue .manual summary { cursor:pointer; text-align:left; color:#f0dff8; font-size:16px; line-height:1.5; font-weight:600; }
+.queue .manual > p { margin:14px 0 20px; color:#d6c5df; }
+.queue .manual form { color:#f2e8f5; text-align:left; }
+.queue .manual [aria-label="LIVE queue confirmation"] { color:#f2e8f5; background:#33293d; border-color:#c9abd65c; text-align:left; }
+.queue .manual fieldset { background:#33293dc9; border-color:#c9abd65c; }
+.queue .manual legend, .queue .manual label { color:#f2e8f5; text-align:left; }
+.queue .manual p { color:#d6c5df; text-align:left; }
+.queue .manual label a { color:#ead2fa; text-decoration:underline; text-underline-offset:3px; }
+.queue .manual input:not([type=checkbox]):not([type=hidden]) { min-height:48px; color:#f7eefb; -webkit-text-fill-color:currentColor; background:#2d2436; border-color:#c9abd67a; color-scheme:dark; }
+.queue .manual input[type=checkbox] { accent-color:#d8b7ed; }
+.queue .manual [role=alert] { color:#ffc6d1; }
+.queue .manual button:not([data-method]) { color:#302239; -webkit-text-fill-color:currentColor; background:#dec5ee; border-color:#e0c2f2; }
+.queue :is(a,button,input,select,summary):focus-visible { outline:2px solid #ffe1a9; outline-offset:3px; }
+@media(max-width:600px) { .paymentFields { grid-template-columns:1fr; } .heading { grid-template-columns:1fr; } .total { max-width:none; text-align:left; font-size:23px; } }

@@ -188,3 +188,21 @@
 @media(max-width:520px) { .header { padding-inline:12px; }.brand > span { font-size:18px; }.brand img { width:32px; height:45px; }.brand small { font-size:7px; }.actions { gap:8px; } }
 .dropdown .mobileLink { display:block; }
 @media(min-width:1001px) { .primary { gap:clamp(18px,2vw,32px); }.primary a,.light .primary a { font-size:12px; }.brand > span { font-size:25px; }.actions { margin-left:16px; } }
+
+.header,.light,.dark,.light.scrolled { inset:10px 18px auto; height:68px; border:1px solid #d5bee24f; border-radius:28px; background:linear-gradient(115deg,#5e5266b8,#3a323fdd 65%,#5e4f69a8); box-shadow:inset 0 1px 2px #fff3,0 8px 24px #1f15282b; }
+.brand img { width:38px; height:46px; }.brand > span { font-size:23px; }
+.primary a[aria-current=page]::after { background:#e7b6ff; height:2px; box-shadow:0 0 9px 2px #ce8aff; }
+.enter,.light .enter { min-height:40px; padding:10px 22px; box-shadow:inset 0 1px 3px #fff7,0 0 18px #d7a2ef33; }
+.dropdown { position:fixed; top:90px; right:18px; width:310px; max-height:calc(100svh - 108px); padding:24px 18px; border-radius:25px; border:1px solid #d9bee080; background:linear-gradient(130deg,#66576ecf,#312a3aef 65%,#695477df); backdrop-filter:blur(32px); box-shadow:inset 0 1px 2px #fff3,0 15px 45px #130c2266; }
+.menuBrand { display:flex; align-items:center; gap:14px; margin:0 12px 22px; color:#f4e7f6; }
+.menuBrand > span { font:400 20px var(--font-cinzel),serif; letter-spacing:.22em; text-transform:uppercase; }.menuBrand small { display:block; font:8px var(--font-inter),sans-serif; letter-spacing:.2em; margin-top:5px; }
+.dropdown a { min-height:44px; font:400 13px var(--font-inter),sans-serif; padding:13px 14px; border:1px solid transparent; }
+.dropdown a:hover,.dropdown a[aria-current=page] { background:linear-gradient(110deg,#d3aee12b,#e5bfff40); border-color:#e1bbf275; box-shadow:inset 0 1px #fff3,0 0 15px #c68ee033; }
+.chakraMenu { padding-block:16px; margin-block:16px; border-color:#e2c5ee4d; }
+.chakraMenu .chakraOverview { display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.11em; text-transform:uppercase; margin-bottom:8px; padding-inline:10px; }
+.chakraMenu a > .chakraGlyph { background:none; width:27px; height:27px; border-radius:0; filter:brightness(1.6) drop-shadow(0 0 4px currentColor); }.chakraGlyph svg { width:27px; height:27px; }.chakraArrow { margin-left:auto; color:#dcc8e5; }
+.closeIcon { display:none; }.menu[open] .closeIcon { display:block; }.menu[open] .menuIcon { display:none; }
+.light:not(.scrolled) { inset:8px 5% auto; height:65px; border:0; border-bottom:1px solid #d6c2ce44; border-radius:0; background:transparent; backdrop-filter:none; box-shadow:none; }
+@media(min-width:1001px) { .light:not(.scrolled) .primary { margin-inline:auto; }.light:not(.scrolled) .brand > span { font-family:var(--font-inter),sans-serif; font-weight:300; letter-spacing:.3em; } }
+@media(max-width:1000px) { .header { inset:8px 10px auto; height:60px; border-radius:22px; }.brand > span { font-size:21px; }.brand img { width:30px; height:40px; }.dropdown { top:80px; right:10px; max-height:calc(100svh - 94px); } }
+@media(max-width:520px) { .header { padding-inline:10px; gap:5px; }.brand > span { font-size:17px; letter-spacing:.18em; }.brand small { font-size:6px; }.brand img { width:25px; height:34px; }.brand { gap:6px; }.actions { gap:6px; }.dropdown { width:min(320px,calc(100vw - 20px)); }.mobileLive { font-size:10px; padding-inline:9px; }.menu summary,.light .menu summary { width:36px; height:36px; } }

@@ -18,21 +18,7 @@ export function pageArtwork(pathname: string): string | undefined {
 
 /** Shared by the page opening and environment so artwork paths cannot drift. */
 export function pageArtworkSource(artwork: string | undefined): string {
-  switch (artwork) {
-    case 'explore': return '/images/greek-live-navy-v1.webp';
-    case 'live': return '/images/greek-live-navy-v1.webp';
-    case 'reviews': return '/images/greek-reviews-navy-v1.webp';
-    case 'contact': return '/images/greek-contact-navy-v1.webp';
-    case 'services': return '/images/page-services-marble-v1.webp';
-    case 'grimoire':
-    case 'journal':
-    case 'birth-chart':
-    case 'forge': return '/images/page-grimoire-marble-v1.webp';
-    case 'about':
-    case 'account': return '/images/sanctuary-hero-v3.webp';
-    case 'support':
-    case 'admin': return '/images/sanctuary-vision-v3.webp';
-    case 'policies': return '/images/pages/policies-v1.webp';
-    default: return '/images/sanctuary-vision-v3.webp';
-  }
+  if (artwork === 'services') return '/images/sanctuary-ref-services-v1.webp';
+  if (artwork === 'admin') return '/images/sanctuary-vision-v3.webp';
+  return '/images/sanctuary-ref-hero-v1.webp';
 }

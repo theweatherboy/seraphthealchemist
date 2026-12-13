@@ -1,0 +1,28 @@
+/* Quiet backlighting stays visible without a mouse or animation. */
+#main-content :is([data-solar-card], .service-glass, .chakra-paths, .chakra-arches > a, .account-next, .admin-card, .review-entry) {
+  border-color: #ebcba578;
+  box-shadow: inset 0 1px 1px #fff2d866, inset 0 -1px 1px #e8c4ff22,
+    0 0 2px #ffe2a44d, 0 0 24px #e5ac5712, 0 0 48px #c792e51a, 0 14px 40px #170f242b;
+}
+.solar-light-layer { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; contain: strict; }
+.solar-light-layer * { pointer-events: none; }
+.solar-following-rim {
+  position: absolute; top: 0; left: 0; opacity: 0; padding: 2px;
+  background: radial-gradient(240px circle at var(--sun-x) var(--sun-y), #fff8d9 0%, #ffd27ff2 22%, #e6ac5099 48%, #e6ac5000 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity .18s ease;
+}
+.solar-pointer { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; transition: opacity .2s ease; }
+.solar-pointer::before {
+  content: ''; position: absolute; width: 180px; height: 180px; left: -90px; top: -90px;
+  border-radius: 50%; background: radial-gradient(circle, #ffda8d33, #ffc76813 35%, #e9ab4a00 70%);
+}
+.solar-pointer span {
+  position: absolute; width: 7px; height: 7px; left: -3.5px; top: -3.5px; border-radius: 50%;
+  background: #fff4cc; box-shadow: 0 0 5px 2px #ffe4a3c9, 0 0 17px 7px #ffc56870, 0 0 36px 12px #efb65c33;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .solar-light-layer { display: none; } }
+@media print { .solar-light-layer { display: none; } #main-content :is([data-solar-card], .service-glass, .chakra-paths, .chakra-arches > a, .account-next, .admin-card, .review-entry) { box-shadow: none; } }

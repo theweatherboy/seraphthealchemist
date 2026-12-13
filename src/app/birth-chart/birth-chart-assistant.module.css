@@ -1,4 +1,4 @@
-.panel { max-width: 920px; margin: 42px auto 58px; padding: clamp(22px,4vw,38px); border: 1px solid var(--paper-border); border-radius: 6px; background: var(--paper-surface); box-shadow: var(--paper-shadow); color: #263b2b; }
+.panel { max-width: 920px; margin: 42px auto 58px; padding: clamp(22px,4vw,38px); border: 1px solid var(--paper-border); border-radius: 22px; background: var(--paper-surface); box-shadow: var(--paper-shadow); color: #eee1f5; }
 .heading { display: flex; align-items: center; gap: 16px; }
 .emblem { display: grid; place-items: center; flex-shrink: 0; width: 49px; height: 49px; border: 1px solid #b78e6d75; border-radius: 50%; color: #936c4b; background: #fff8ee; }
 .eyebrow { margin: 0 0 5px; color: #79582b; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }

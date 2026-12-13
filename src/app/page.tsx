@@ -1,22 +1,23 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Moon, Sun, Compass, Triangle, Infinity as InfinityIcon, Sparkle } from 'lucide-react';
+import { ArrowRight, Moon, Sun, Infinity as InfinityIcon } from 'lucide-react';
 import SceneBackdrop from '@/components/visual/SceneBackdrop';
 import PortalLink from '@/components/ui/PortalLink';
+import ChakraPaths from '@/components/chakras/ChakraPaths';
+import SacredGlyph from '@/components/visual/SacredGlyph';
 import styles from './earthly-home.module.css';
-import portals from './offerings.module.css';
+import portals from './sanctuary-portals.module.css';
 import { pageMetadata, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata('/', 'Spiritual Guidance, Tarot & Healing', 'Explore tarot, oracle, astrology, energy healing, and spiritual teachings with Seraph the Alchemist. Find a session or explore the Grimoire.');
 
-const portalArtwork = ['divination', 'healing', 'journeys', 'teachings', 'loom'];
 const offerings = [
-  { name: 'Divination', copy: 'Clarity through tarot, oracle, and astrology.', href: '/services#seer', icon: Moon },
-  { name: 'Healing', copy: 'Energetic clearing, Reiki, and quantum alignment.', href: '/services#healer', icon: Sun },
-  { name: 'Journeys', copy: 'Guided experiences, deeper connection, and soul remembrance.', href: '/services#journey', icon: Compass },
-  { name: 'Teachings', copy: 'Tools, practices, and wisdom for everyday alchemy.', href: '/grimoire', icon: Triangle },
-  { name: 'The Alchemist’s Loom', copy: 'Custom experiences to weave it all together.', href: '/contact', icon: InfinityIcon },
-];
+  { name: 'Divination', copy: 'Clarity through tarot, oracle, and astrology.', href: '/services#seer', glyph: 'moon' },
+  { name: 'Healing', copy: 'Energetic clearing, Reiki, and quantum alignment.', href: '/services#healer', glyph: 'lotus' },
+  { name: 'Journeys', copy: 'Guided experiences, deeper connection, and soul remembrance.', href: '/services#journey', glyph: 'journey' },
+  { name: 'Teachings', copy: 'Tools, practices, and wisdom for everyday alchemy.', href: '/grimoire', glyph: 'alchemy' },
+  { name: 'The Alchemist’s Loom', copy: 'Custom experiences to weave it all together.', href: '/contact', glyph: 'weave' },
+] as const;
 
 export default function Home() {
   return <div className={styles.home}>
@@ -27,11 +28,13 @@ export default function Home() {
         { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Seraph the Alchemist', url: `${SITE_URL}/about` },
       ],
     }).replace(/</g, '\\u003c') }} />
+    <div className={styles.stage}>
+      <SceneBackdrop poster="/images/sanctuary-home-v2.webp" scene="sanctuary" className={styles.stageArt} label="sanctuary" priority speed={.12} controlClassName={styles.motionControl} />
     <section className={styles.hero} aria-labelledby="sanctuary-title">
-      <SceneBackdrop poster="/images/sanctuary-lavender-seraph-v1.webp" scene="sanctuary" className={styles.heroArt} label="sanctuary" priority speed={.23} controlClassName={styles.motionControl} />
       <div className={styles.heroShade} />
       <aside className={styles.marginNote} aria-hidden="true">Same<br />soul<br />more<br />magic<span>✦</span></aside>
       <div className={styles.heroCopy}>
+        <SacredGlyph kind="weave" className={styles.crest} />
         <p className={styles.eyebrow}>A bridge between worlds</p>
         <h1 id="sanctuary-title">Sacred<br />knowledge</h1>
         <p className={styles.script}>for a More Aligned You</p>
@@ -40,34 +43,32 @@ export default function Home() {
         <div className={styles.values}>
           <span><Moon strokeWidth={1} />Heal</span>
           <span><Sun strokeWidth={1} />Align</span>
-          <span><Sparkle strokeWidth={1} />Evolve</span>
+          <span><SacredGlyph kind="weave" />Evolve</span>
           <span><InfinityIcon strokeWidth={1} />Belong</span>
         </div>
         <div className={styles.moonOrnament} aria-hidden="true"><span />☽ ☽ ● ☾ ☾<span /></div>
       </div>
     </section>
     <section id="offerings" className={portals.section} aria-labelledby="offerings-title">
-      <SceneBackdrop scene="offerings" className={portals.threads} label="portals" speed={.23} controlClassName={portals.motionControl} />
       <header className={portals.heading}>
-        <p className={styles.eyebrow}>The offerings</p>
-        <h2 id="offerings-title">One soul with infinite journeys.</h2>
-        <div className={portals.ornament} aria-hidden="true"><span /><Sparkle size={16} strokeWidth={1} /><span /></div>
+        <h2 id="offerings-title">The offerings</h2>
       </header>
       <div className={portals.grid}>
-        {offerings.map(({ name, copy, href, icon: Icon }, index) => <PortalLink className={portals.card} href={href} key={name} aria-describedby={'portal-description-' + index}>
-          <div className={portals.art} aria-hidden="true"><Image src={'/images/portal-' + portalArtwork[index] + '-v5.webp'} alt="" fill sizes="(max-width: 650px) 46vw, (max-width: 1000px) 30vw, 19vw" /></div>
+        {offerings.map(({ name, copy, href, glyph }, index) => <PortalLink data-solar-card className={portals.card} href={href} key={name} aria-describedby={'portal-description-' + index}>
+          <div className={portals.art} aria-hidden="true" />
           <div className={portals.caption}>
-            <Icon className={portals.symbol} size={36} strokeWidth={1} aria-hidden="true" />
-            <h3>{name}</h3><p className={portals.srOnly} id={'portal-description-' + index}>{copy}</p>
+            <SacredGlyph className={portals.symbol} kind={glyph} />
+            <h3>{name}</h3><p className={portals.copy} id={'portal-description-' + index}>{copy}</p>
             <span className={portals.action} aria-hidden="true"><ArrowRight size={21} strokeWidth={1} /></span>
           </div>
         </PortalLink>)}
       </div>
-      <div className={portals.furtherPaths}><Link href="/birth-chart">Your birth chart <Sun size={20} strokeWidth={1} /></Link><span aria-hidden="true">✦</span><Link href="/chakras/earth-star"><Sparkle size={20} strokeWidth={1} />Explore the nine chakras</Link></div>
+      <p className={portals.motto}>One soul with infinite journeys.</p>
     </section>
+    </div>
     <section className={styles.vision} aria-labelledby="vision-title">
       <div className={styles.visionArt} aria-hidden="true">
-        <Image src="/images/sanctuary-lavender-seraph-v1.webp" alt="" fill sizes="100vw" />
+        <Image src="/images/sanctuary-ref-vision-v1.webp" alt="" fill sizes="100vw" />
       </div>
       <div className={styles.visionShade} />
       <div className={styles.visionCopy}>
@@ -77,6 +78,9 @@ export default function Home() {
         <p className={styles.description}>I believe in a world where spiritual wisdom and everyday life exist in harmony — not as an escape, but as a return. And where your soul’s gifts are meant to be lived, not just explored.</p>
         <Link href="/about" className={styles.button}>Learn more <ArrowRight size={19} strokeWidth={1} /></Link>
       </div>
+    </section>
+    <section className={styles.pathSection} aria-label="Find your path">
+      <ChakraPaths />
       <div className={styles.booking}>
         <p className={styles.eyebrow}>Book a reading</p>
         <h2>Begin your<br />next chapter</h2>

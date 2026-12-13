@@ -8,7 +8,7 @@ import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist';
 test('LIVE intake requires consent, protects private data, preserves totals, and never changes scheduling', async () => {
   const db = new PGlite({ extensions: { btree_gist } });
   try {
-    await db.exec(`create role anon; create role authenticated; create schema auth;
+    await db.exec(`create role service_role; create role anon; create role authenticated; create schema auth;
       create table auth.users(id uuid primary key, email text, raw_user_meta_data jsonb);
       create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
       grant usage on schema public, auth to anon, authenticated;`);

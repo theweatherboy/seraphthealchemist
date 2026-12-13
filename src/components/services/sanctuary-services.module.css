@@ -1,0 +1,31 @@
+.page { position:relative; isolation:isolate; padding:105px 5% 65px; color:#eee4f2; }
+.page::before { content:''; position:absolute; inset:65px 0 auto; z-index:-1; height:900px; background:linear-gradient(0deg,#302b34,transparent 35%),url('/images/sanctuary-services-v2.webp') center top / 100% auto no-repeat; pointer-events:none; }
+.opening { min-height:230px; max-width:610px; margin:0 auto 25px; text-align:center; }
+.opening > p:first-child { font-size:10px; letter-spacing:.4em; margin:12px 0 14px; text-transform:uppercase; }
+:global(.lavender-sanctuary.parchment-site) :global(#main-content) .opening h1 { font:400 clamp(38px,4vw,62px)/1.2 var(--font-cinzel),serif; letter-spacing:.2em; margin:0 0 18px; }
+:global(.lavender-sanctuary.parchment-site) :global(#main-content) .opening h1::after { display:none; }
+.subtitle { text-transform:uppercase; font-size:10px; letter-spacing:.32em; margin-bottom:18px; }
+.opening > p:last-child { font-size:13px; line-height:1.8; max-width:510px; margin:auto; }
+.opening::after { content:'✦'; display:block; margin:18px auto 0; color:#e0c7bc; width:180px; font-size:12px; background:linear-gradient(#cdb7b466,#cdb7b466) left center / 72px 1px no-repeat,linear-gradient(#cdb7b466,#cdb7b466) right center / 72px 1px no-repeat; }
+.content { max-width:1340px; margin:auto; }
+.content :global(.chakra-paths) { padding:14px 24px; border-radius:35px; background:linear-gradient(115deg,#b69fb840,#5c4a6670); box-shadow:inset 0 1px 2px #fff4,0 0 20px #c298d222; }
+.content :global(.chakra-paths svg) { width:34px; height:34px; }
+.paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:26px 0; }
+.path { position:relative; isolation:isolate; display:flex; align-items:stretch; min-height:300px; min-width:0; }
+.niche { position:absolute; inset:0 auto 0 0; width:57%; z-index:-1; border-radius:150px 150px 5px 5px; background-image:url('/images/sanctuary-niches-v2.webp'); background-size:300% 100%; background-position:left center; box-shadow:0 10px 20px #1b142a55; }
+.niche[data-niche='1'] { background-position:center; }.niche[data-niche='2'] { background-position:right; }
+.pathCopy { margin-left:28%; width:72%; padding:35px 20px 20px; display:flex; flex-direction:column; align-items:center; border:1px solid #dfc6cb88; border-radius:150px 150px 7px 7px; background:linear-gradient(130deg,#a38e9f66,#56485c9c 60%,#81708466); box-shadow:inset 0 1px 2px #fff6; backdrop-filter:blur(9px); text-align:center; }
+.pathCopy h2 { font:400 clamp(18px,1.7vw,28px)/1.2 var(--font-cinzel),serif; color:#f6e7f3; letter-spacing:.04em; }
+.pathCopy > p { font-size:11px; line-height:1.6; font-style:italic; margin:8px 0 4px; }
+.glyph { width:38px; height:38px; color:#ead0be; margin:5px auto 10px; filter:drop-shadow(0 0 8px #e7afe8); }
+.pathCopy ul { text-align:left; font-size:11px; line-height:1.9; margin:0 auto 18px; list-style:none; }
+.pathCopy li { overflow-wrap:anywhere; }
+.pathAction { display:inline-flex; align-items:center; justify-content:center; gap:14px; border:1px solid #ead0edb3; border-radius:999px; background:linear-gradient(110deg,#ccb4d340,#9f83ac66); box-shadow:inset 0 1px 2px #fff5,0 0 10px #ce9de333; color:#f8edfa; padding:9px 17px; min-height:40px; font-size:11px; margin-top:auto; white-space:nowrap; }
+.path:hover .pathCopy { border-color:#f5d9fa; background:linear-gradient(130deg,#af90b083,#66506fbb 60%,#8e729a88); }
+.banner { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 34px; border:1px solid #d3b6da80; border-radius:25px; background:linear-gradient(90deg,#3e3349ee,#3e3349a6 55%,#59446577),url('/images/sanctuary-home-v2.webp') 20% 34% / cover; box-shadow:inset 0 1px #fff3; }
+.banner :global(.eyebrow) { font-size:9px; letter-spacing:.3em; text-transform:uppercase; margin-bottom:9px; }
+.banner h2 { font:400 25px/1.3 var(--font-cinzel),serif; margin-bottom:8px; }.banner p:last-child { font-size:12px; font-style:italic; }.banner .pathAction { margin:0; }
+.categories { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:45px auto; }.categories a { border:1px solid #c5a4d45c; border-radius:999px; padding:11px 20px; font-size:12px; background:#58436155; }.categories a:hover { border-color:#e6c4f4; }
+@media(min-width:1600px) { .page { padding-top:120px; }.opening { min-height:245px; }.paths { gap:28px; }.path { min-height:320px; } }
+@media(max-width:1000px) { .page { padding-inline:3%; }.pathCopy { margin-left:18%; width:82%; padding:30px 12px 18px; }.paths { gap:14px; }.pathAction { padding-inline:11px; font-size:10px; }.content :global(.chakra-paths) { gap:10px; }.opening { min-height:240px; } }
+@media(max-width:700px) { .page { padding:105px 20px 45px; }.page::before { background-size:auto 520px; background-position:center 65px; height:700px; opacity:.6; }.opening { min-height:270px; padding:35px 0 10px; }.subtitle { font-size:9px; letter-spacing:.19em; }.opening > p:last-child { font-size:13px; }.paths { grid-template-columns:1fr; gap:26px; margin:30px auto; max-width:500px; }.path { min-height:300px; }.pathCopy { margin-left:30%; width:70%; padding:35px 20px 22px; }.pathCopy h2 { font-size:25px; }.pathCopy ul { font-size:12px; }.pathAction { font-size:11px; }.banner { padding:25px; flex-direction:column; align-items:flex-start; }.banner h2 { font-size:23px; }.content :global(.chakra-paths) { padding:20px 14px; border-radius:24px; }.categories { margin:35px auto; gap:8px; }.categories a { font-size:11px; padding:9px 13px; } }

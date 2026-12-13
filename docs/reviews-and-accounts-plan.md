@@ -2,6 +2,47 @@
 
 Status: Google accounts, historical service verification, testimony submission/moderation, public testimonies, scheduling, and the admin offering editor are implemented. This document retains the original design notes; use `accounts-setup.md` for the current launch steps and remaining hosted configuration checks.
 
+## Review form usability follow-up — October 12, 2026
+
+- [ ] Enlarge the review/testimony text box. The owner reports that it is too small and cuts off the visible text while someone is writing. Provide a comfortable default height and allow the field to expand or resize so clients can read and edit their full testimony. Verify long entries on mobile and desktop, including wrapping, scrolling, and visibility of the text being typed.
+
+## Next work requested October 1, 2026
+
+Status: planned, not implemented. Work through the following sections in order, verifying each complete flow before moving to the next. These additions extend the original design notes below.
+
+### Phase 1: Email sign-up, sign-in, and account recovery
+
+- Keep Google sign-in and add email/password registration and sign-in for customers without Google accounts, using the existing Supabase identity and profile system.
+- Include email verification, resend verification, sign-out, and clear success/error states that work on mobile and with a keyboard.
+- Add forgot-password email delivery and a secure reset-password page, including expired/used links and a route to request another link. Verify delivery and callback configuration in the hosted environment before calling this complete.
+- Cover forgotten username/sign-in details explicitly. Proposed default: email is the sign-in identifier; the public display name is not a separate login username. Explain this on the recovery screen and provide a contact path for someone who cannot remember or access their registered email, without publicly exposing account information. Confirm whether a separate username login is wanted before introducing one; if introduced, include username recovery by verified email.
+- Preserve existing Google accounts, admin membership, bookings, and testimonies. Define and verify same-email Google/password account linking so customers do not lose access or accidentally create disconnected profiles.
+- Verify new registration, returning sign-in, incorrect credentials, email verification, password recovery, expired links, and existing Google sign-in with separate customer and admin accounts. Recovery responses must not reveal whether another person's email is registered.
+
+### Phase 2: Testimony request queue and multiple-service confirmation
+
+Current behavior: `/admin/testimonies` confirms one historical service at a time and lists submitted testimonies awaiting moderation. It does not list confirmed services awaiting a client's testimony or provide deletion of those authorizations. Confirmation currently unlocks the form in My Account; it does not send an invitation email.
+
+- Add an admin queue of services authorized for clients to submit testimonies, separate from the submitted-testimony moderation queue. Show customer, service, completion date, authorization date, and request/submission status, with search and status filters.
+- Let the administrator select multiple completed services for one client in one operation. Retain a separate service instance and testimony eligibility for each selected service, allow appropriate completion dates, and show a summary before saving. Avoid duplicate records on retries while still allowing genuine repeat sessions.
+- Support sending clients a testimony invitation that links to their eligible services after sign-in. Track awaiting send, sent, failed, and submitted states; show delivery failures and allow retry without duplicate eligibility records. Treat email dispatch and service verification as separate operations so a failed send does not lose the service record.
+- Allow deletion/removal of an erroneous or unwanted request from the queue. Confirm the affected customer and services; revoke that request's testimony eligibility and cancel any unsent invitation. Keep underlying booking/payment records intact. Define handling for an already submitted or published testimony: revoking verification must also remove it from public results, with an admin audit record rather than an accidental cascade through customer history.
+- Verify that newly authorized requests appear before submission, multiple services appear correctly in the client's account, invitation links return to the correct account flow, deletions persist after reload, and customers cannot access another client's requests. Keep moderation and authorization permissions restricted to administrators.
+
+### Phase 3: Multiple-service booking integrated with scheduling
+
+Current behavior: customer booking and the available-slots endpoint take one service. Extend the data model and scheduling rules along with the selection UI.
+
+- Let customers select multiple services in one booking flow, review individual prices and the total, and choose a valid appointment time. Show all selected services in the customer's account and the admin scheduling queue/calendar.
+- Proposed scheduling default: one appointment containing ordered service items, with enough consecutive time for every selected service and the applicable buffers. Define buffer placement, service order, and combinations that need separate appointments before implementation; do not offer a slot that fits only one item.
+- Validate every selected service's availability, bookable state, and daily/weekly/monthly limits. Respect working hours, time off, existing reservations, timezone handling, and daylight-saving transitions across the entire appointment.
+- Reserve the complete selection atomically and reject conflicts server-side, including two customers racing for the same time. Keep existing single-service bookings working.
+- Carry the selection through payment reconciliation, confirmation, rescheduling, cancellation, and completion. Preserve historical service names/prices; define whole-appointment versus individual-item changes and recalculate time/totals consistently.
+- Connect completed booking items to Phase 2 so each delivered service can be authorized for a testimony without duplicate manual entry. Payment or booking confirmation alone must not establish service completion.
+- Verify combined durations/buffers and totals, service limits, unavailable combinations, overlapping bookings, concurrent submissions, rescheduling/cancellation, and the completion-to-testimony flow. Include regression checks for existing single-service appointments.
+
+For each phase, include any needed migrations, server authorization/RLS updates, and hosted configuration steps in the deliverable. Read the installed Next.js guides before implementation and update `accounts-setup.md` when launch instructions change.
+
 ## Recommended foundation
 
 - Keep the website on Vercel.

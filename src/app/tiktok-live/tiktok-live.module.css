@@ -9,6 +9,24 @@
 }
 
 .content { max-width: 850px; margin-inline: auto; }
+.priceMenu { margin: 12px 0 36px; padding: clamp(22px, 5vw, 42px); border: 1px solid #e4c6ffac; border-radius: 28px; background: linear-gradient(125deg, #c8a7e02b, #6d507a45 50%, #ac8ac127); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: inset 0 1px 2px #fff8, inset 0 0 30px #ddbbff0d, 0 0 22px #c38bf338, 0 18px 55px #160f2540; }
+.menuHeading { display: flex; justify-content: center; align-items: center; gap: 24px; text-align: center; color: #e5c9f8; }
+.menuHeading > span { font-size: 28px; }
+.menuHeading p { margin: 0 0 8px; font-size: 10px; letter-spacing: .22em; }
+.menuHeading h2 { margin: 0; color: #f6ebfc; font-family: var(--font-cinzel), Georgia, serif; font-size: clamp(25px, 4vw, 34px); font-weight: 400; }
+.menuItems { margin: 24px 0 0; }
+.menuItems > div { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 0; border-bottom: 1px solid #dfbff129; }
+.menuItems > div:last-child { border: 0; }
+.menuItems dt { font-size: 17px; color: #f5ebfa; }
+.menuItems dt span { display: block; margin-top: 5px; font-size: 12px; line-height: 1.6; color: #dacde4; }
+.menuItems dd { margin: 0; color: #ecd3ff; font-size: 26px; font-variant-numeric: tabular-nums; }
+.menuItems .menuBundle { margin-inline: -14px; padding-inline: 14px; background: #d6a9ee16; border-radius: 12px; }
+.menuFootnote { margin: 12px 0 0; text-align: center; color: #d8c9e2; font-size: 12px; }
+.birthToggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; min-height: 32px; color: inherit; }
+.birthToggle::-webkit-details-marker { display: none; }
+.birthToggle small { margin-left: 8px; font-size: 11px; opacity: .8; font-weight: 400; }
+.birthToggle:focus-visible { outline: 2px solid #e4c6ff; outline-offset: 5px; border-radius: 4px; }
+.birthDetails[open] > .birthToggle svg { transform: rotate(180deg); }
 .header { text-align: center; }
 .birthDetails { margin: 28px 0; padding: 22px; border: 1px solid #b99a6b66; border-radius: 20px; }
 .birthHeading { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
@@ -163,3 +181,40 @@
 .page :is(.googleButton,.guestButton,.submit:not(:disabled),.payment)::before { content:''; position:absolute; inset:-2px; padding:2px; border-radius:inherit; pointer-events:none; background:var(--pearl-rim); mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; }
 .page :is(.googleButton,.guestButton,.submit,.payment):hover:not(:disabled) { background:var(--pearl-lustre); box-shadow:inset 0 1px 4px #fff,0 0 24px #dac6ed80,0 0 38px #e5c18a40; transform:translateY(-2px); }
 @media(prefers-reduced-motion:reduce) { .page :is(.googleButton,.guestButton,.submit,.payment) { transition:none; }.page :is(.googleButton,.guestButton,.submit,.payment):hover { transform:none; } }
+
+/* Lavender glass follows the LIVE reference without changing intake behavior. */
+.page { color:#eee3f4; }
+.page .header h1 { color:#f3e7f8; letter-spacing:.06em; }
+.page :is(.intro,.notice,.subtitle,.footer,.duration,.paymentNote,.description) { color:#ded0e7; }
+.page .notice strong,.page .price,.page .note,.page .sectionHeading { color:#e9cafb; }
+.page .fieldset,.page .paymentPanel { background:linear-gradient(125deg,#67566dcc,#3d3247ec); border-color:#d8b8e875; box-shadow:inset 0 1px #fff3,0 16px 45px #1c112b40; backdrop-filter:blur(20px); }
+.page .formHeading,.page .badge { background:#4c3b59da; color:#f1defa; border-color:#d6afe77a; }
+.page .card,.page .card:first-child { background:linear-gradient(120deg,#a280b42b,#4b365f33); border-color:#c7a6db66; }
+.page .card:has(input:checked) { border-color:#e1b5ff; box-shadow:0 0 0 1px #e1b5ff; background:#8b5dad38; }
+.page :is(.googleButton,.guestButton,.submit:not(:disabled),.payment) { background:linear-gradient(115deg,#dfcaed,#b99ace); color:#302239; border-color:#e3c7f4; box-shadow:inset 0 1px #fff6,0 0 22px #cca1f02b; }
+.page :is(.googleButton,.guestButton,.submit:not(:disabled),.payment)::before { display:none; }
+.page :is(.googleButton,.guestButton,.submit,.payment):hover:not(:disabled) { background:#e5caf5; color:#302239; }
+.page .fields input,.page .fields select { background:#302837d9!important; color:#f5eafa!important; border-color:#baa0cc80!important; }
+.page .summary { background:#8765992b; border-color:#caa9df55; }.page .summary strong,.page .check a { color:#e7c6fb; }
+@media(max-width:650px) { .header { padding-top:105px; min-height:410px; }.page .header h1 { font-size:31px; } }
+
+/* Lavender glass follows the LIVE reference without changing intake behavior. */
+.page { color:#eee3f4; }
+.page .header h1 { color:#f3e7f8; letter-spacing:.06em; }
+.page :is(.intro,.notice,.subtitle,.footer,.duration,.paymentNote,.description) { color:#ded0e7; }
+.page .notice strong,.page .price,.page .note,.page .sectionHeading { color:#e9cafb; }
+.page .fieldset,.page .paymentPanel { background:linear-gradient(125deg,#67566dcc,#3d3247ec); border-color:#d8b8e875; box-shadow:inset 0 1px #fff3,0 16px 45px #1c112b40; backdrop-filter:blur(20px); }
+.page .formHeading,.page .badge { background:#4c3b59da; color:#f1defa; border-color:#d6afe77a; }
+.page .card,.page .card:first-child { background:linear-gradient(120deg,#a280b42b,#4b365f33); border-color:#c7a6db66; }
+.page .card:has(input:checked) { border-color:#e1b5ff; box-shadow:0 0 0 1px #e1b5ff; background:#8b5dad38; }
+.page :is(.googleButton,.guestButton,.submit:not(:disabled),.payment) { background:linear-gradient(115deg,#dfcaed,#b99ace); color:#302239; border-color:#e3c7f4; box-shadow:inset 0 1px #fff6,0 0 22px #cca1f02b; }
+.page :is(.googleButton,.guestButton,.submit:not(:disabled),.payment)::before { display:none; }
+.page :is(.googleButton,.guestButton,.submit,.payment):hover:not(:disabled) { background:#e5caf5; color:#302239; }
+.page .fields input,.page .fields select { background:#302837d9!important; color:#f5eafa!important; border-color:#baa0cc80!important; }
+.page .summary { background:#8765992b; border-color:#caa9df55; }.page .summary strong,.page .check a { color:#e7c6fb; }
+@media(max-width:650px) { .header { padding-top:105px; min-height:410px; }.page .header h1 { font-size:31px; } }
+
+/* Compact introduction keeps the menu within easy reach. */
+.page .header { min-height: 0; padding: 12px 0 24px; }
+.page .header h1 { font-size: clamp(29px, 5vw, 44px); }
+.page .birthDetails { padding: 14px 18px; border-color: #d5b6e766; }

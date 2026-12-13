@@ -20,6 +20,15 @@ async function submit(form: FormData, manual: boolean): Promise<LiveFormState> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return fail('Reload this page before trying again.');
   if (!firstName || !lastName || firstName.length > 60 || lastName.length > 60 || /[\u0000-\u001f\u007f]/.test(firstName + lastName)) return fail('Enter your first and last name.');
   if (!livePayments.some(method => method.id === payment)) return fail('Choose a payment method.');
+  let paymentUrl: URL;
+  try {
+    const method = livePayments.find(method => method.id === payment)!;
+    paymentUrl = new URL(payment === 'stripe' ? (process.env.STRIPE_LIVE_PAYMENT_LINK_URL || method.href) : method.href);
+    if (payment === 'stripe') {
+      if (paymentUrl.protocol !== 'https:' || paymentUrl.hostname !== 'buy.stripe.com') return fail('Stripe checkout is temporarily unavailable. Please choose another payment method.');
+      paymentUrl.searchParams.set('client_reference_id', `live_${id}`);
+    }
+  } catch { return fail('This payment method is temporarily unavailable. Please try another.'); }
   let birthDetails;
   try { birthDetails = parseLiveBirthDetails(form); }
   catch (error) { return fail(error instanceof Error ? error.message : 'Check your optional birth details.'); }
@@ -34,7 +43,7 @@ async function submit(form: FormData, manual: boolean): Promise<LiveFormState> {
   } catch { return fail('Connection interrupted. Please try again with the same details.'); }
   revalidatePath('/admin/live');
   revalidatePath('/admin');
-  return { ok: true, payment, message: manual ? 'Added to the LIVE queue. Payment needs verification.' : 'You’re in the LIVE queue. Use the link below to donate, then return to TikTok LIVE. Seraph will confirm your payment.' };
+  return { ok: true, payment, paymentUrl: paymentUrl.toString(), message: manual ? 'Added to the LIVE queue. Payment needs verification.' : 'You’re in the LIVE queue. Use the link below to donate, then return to TikTok LIVE. Seraph will confirm your payment.' };
 }
 
 export async function submitLiveRequest(_state: LiveFormState, form: FormData) { return submit(form, false); }

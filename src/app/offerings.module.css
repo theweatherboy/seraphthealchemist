@@ -66,3 +66,37 @@
 .ornament { color:#d9c4d7; }.furtherPaths { border-color:#c7adc133; }
 .card:hover { box-shadow:0 12px 32px #201b2780,0 0 24px #c6a1e226; }
 @media(max-width:650px) { .grid { gap:30px 20px; }.caption h3 { font-size:13px; }.heading h2 { letter-spacing:.13em; line-height:1.6; }.section { padding-top:12px; } }
+
+/* Illustrated stone niches become lightweight, responsive HTML offerings. */
+.section { background:#302b34; }
+.card { aspect-ratio:1 / 1.6; align-items:center; border-radius:50% 50% 5px 5px / 30% 30% 5px 5px; }
+.art { background:radial-gradient(ellipse at 50% 100%,#e2bbef77,transparent 32%),radial-gradient(ellipse at 50% 28%,#a579ba33,transparent 60%),linear-gradient(110deg,#574554,#2f2835 25%,#443549); box-shadow:inset 5px 5px 16px #19102099; }
+.art::after { inset:auto 10% 0; height:3px; background:#f0d8f7; box-shadow:0 0 15px 5px #d5a2f0; }
+.caption { padding:32px 14px 20px; }
+.symbol { width:60px; height:60px; margin:0 auto 25px; color:#e6c8f0; filter:drop-shadow(0 0 10px #d4a4f1); stroke-width:.7; }
+.caption h3 { min-height:2.4em; font:400 clamp(14px,1.2vw,18px)/1.4 var(--font-cinzel),serif; margin-bottom:12px; }
+.copy { font-size:11px; line-height:1.7; color:#dacbdf; min-height:3.4em; margin-bottom:17px; }
+.action { width:36px; height:36px; }
+@media(max-width:1000px) and (min-width:651px) { .card { aspect-ratio:1 / 1.8; } }
+@media(max-width:650px) {
+ .grid { display:flex; flex-direction:column; gap:14px; }.card,.card:last-child { width:100%; aspect-ratio:auto; min-height:105px; border-radius:20px; }.card::before,.card::after { display:none; }
+ .art { inset:5px auto 5px 5px; width:76px; border-radius:42px 42px 10px 10px; }.caption { display:grid; grid-template-columns:68px 1fr 25px; grid-template-rows:auto auto; column-gap:20px; padding:18px 18px 18px 10px; text-align:left; }
+ .symbol { grid-row:1 / 3; width:45px; height:45px; margin:auto; }.caption h3 { min-height:0; font:500 15px/1.4 var(--font-inter),sans-serif; margin:0 0 5px; text-transform:none; }.copy { grid-column:2; min-height:0; font-size:11px; margin:0; }.action { grid-column:3; grid-row:1 / 3; border:0; width:25px; height:44px; }.action svg { width:18px; }
+}
+
+/* Illustrated stone niches become lightweight, responsive HTML offerings. */
+.section { background:#302b34; }
+.card { aspect-ratio:1 / 1.6; align-items:center; border-radius:50% 50% 5px 5px / 30% 30% 5px 5px; }
+.art { background:radial-gradient(ellipse at 50% 100%,#e2bbef77,transparent 32%),radial-gradient(ellipse at 50% 28%,#a579ba33,transparent 60%),linear-gradient(110deg,#574554,#2f2835 25%,#443549); box-shadow:inset 5px 5px 16px #19102099; }
+.art::after { inset:auto 10% 0; height:3px; background:#f0d8f7; box-shadow:0 0 15px 5px #d5a2f0; }
+.caption { padding:32px 14px 20px; }
+.symbol { width:60px; height:60px; margin:0 auto 25px; color:#e6c8f0; filter:drop-shadow(0 0 10px #d4a4f1); stroke-width:.7; }
+.caption h3 { min-height:2.4em; font:400 clamp(14px,1.2vw,18px)/1.4 var(--font-cinzel),serif; margin-bottom:12px; }
+.copy { font-size:11px; line-height:1.7; color:#dacbdf; min-height:3.4em; margin-bottom:17px; }
+.action { width:36px; height:36px; }
+@media(max-width:1000px) and (min-width:651px) { .card { aspect-ratio:1 / 1.8; } }
+@media(max-width:650px) {
+ .grid { display:flex; flex-direction:column; gap:14px; }.card,.card:last-child { width:100%; aspect-ratio:auto; min-height:105px; border-radius:20px; }.card::before,.card::after { display:none; }
+ .art { inset:5px auto 5px 5px; width:76px; border-radius:42px 42px 10px 10px; }.caption { display:grid; grid-template-columns:68px 1fr 25px; grid-template-rows:auto auto; column-gap:20px; padding:18px 18px 18px 10px; text-align:left; }
+ .symbol { grid-row:1 / 3; width:45px; height:45px; margin:auto; }.caption h3 { min-height:0; font:500 15px/1.4 var(--font-inter),sans-serif; margin:0 0 5px; text-transform:none; }.copy { grid-column:2; min-height:0; font-size:11px; margin:0; }.action { grid-column:3; grid-row:1 / 3; border:0; width:25px; height:44px; }.action svg { width:18px; }
+}

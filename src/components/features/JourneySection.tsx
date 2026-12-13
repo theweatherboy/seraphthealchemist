@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const JOURNEY_STEPS = [
@@ -78,9 +79,9 @@ export default function JourneySection() {
         </div>
 
         <div className="mt-24 text-center">
-          <button className="px-8 py-3 font-arcane text-seraphic-gold border border-seraphic-gold/50 hover:bg-seraphic-gold hover:text-obsidian transition-all duration-300 rounded-full uppercase tracking-widest text-sm">
+          <Link href="/explore" className="px-8 py-3 font-arcane text-seraphic-gold border border-seraphic-gold/50 hover:bg-seraphic-gold hover:text-obsidian transition-all duration-300 rounded-full uppercase tracking-widest text-sm">
             Explore the Path
-          </button>
+          </Link>
         </div>
       </div>
     </section>

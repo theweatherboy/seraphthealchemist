@@ -4,6 +4,8 @@ import "./globals.css";
 import "@/components/layout/sanctuary-interiors.css";
 import "@/components/layout/ethereal-glass.css";
 import "@/components/layout/midnight-interiors.css";
+import "@/components/layout/lavender-sanctuary.css";
+import "@/components/visual/solar-glow.css";
 import AppShell from "@/components/layout/AppShell";
 import VisitorAnalytics from '@/components/analytics/VisitorAnalytics';
 

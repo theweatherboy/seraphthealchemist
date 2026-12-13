@@ -24,3 +24,7 @@
 .header,.contents,.body { background:var(--pearl-lustre); border:1px solid #eadfd1; border-radius:22px; box-shadow:var(--pearl-shadow); backdrop-filter:blur(24px); }
 .document { font-family:var(--glass-type); }
 @media print { .header,.contents,.body { background:white; box-shadow:none; backdrop-filter:none; } }
+
+.document { color:#e8dcee; }.header,.contents,.body { background:linear-gradient(125deg,#58485fe8,#342b40f5); border-color:#c5a3d66b; box-shadow:inset 0 1px #fff2,0 16px 35px #160e262b; }
+.header h1,.date,.document a,.body h2,.body strong { color:#edcffb; }.document a:hover { color:#fff; }.body section + section { border-color:#d1afe535; }
+@media print { .document,.header h1,.date,.document a,.body h2,.body strong { color:#111; }.header,.contents,.body { background:#fff; box-shadow:none; } }

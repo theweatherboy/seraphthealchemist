@@ -134,3 +134,37 @@
 .footer { background:var(--pearl-lustre); border-radius:18px; border:1px solid #fff0d680; backdrop-filter:blur(20px); }
 .footer a { color:#493653; font-family:var(--glass-type); font-weight:650; }
 @media print { .introduction,.card,.context,.sources,.chakraNav,.footer { background:white; color:#222; backdrop-filter:none; box-shadow:none; }.introduction::after,.card::after,.context::after,.sources::after,.chakraNav::after { display:none; } }
+
+/* The reference's luminous geometry, carried through every chakra. */
+.page { background:#302b34; color:#eadfed; padding-top:125px; }
+.page::before { inset:76px 0 auto; height:650px; background:linear-gradient(0deg,#302b34,transparent 60%),linear-gradient(90deg,#302b3444,#302b34aa 65%),url('/images/sanctuary-ref-hero-v1.webp') center top / cover; }
+.header { min-height:440px; padding:30px 20px 35px; margin-left:35%; text-align:center; }
+.chakraEmblem { width:150px; height:150px; margin:0 auto 22px; color:color-mix(in srgb,var(--chakra-color),#f4dfff 50%); filter:drop-shadow(0 0 18px var(--chakra-color)); }
+.header h1 { font-size:clamp(30px,4vw,50px); letter-spacing:.06em; color:#f4e8fa; }
+.affirmation { color:#e2c8f1; }
+.introduction,.card,.context,.sources,.chakraNav,.footer { background:linear-gradient(125deg,#65536bc4,#3b3145ed); border-color:#d0b0e16b; box-shadow:inset 0 1px #fff3,0 12px 35px #180f252e; color:#eadfed; }
+.introduction::after,.card::after,.context::after,.sources::after,.chakraNav::after { background:linear-gradient(130deg,#e5c7fa88,#b698cd33,#d2afeb77); }
+.intro,.card p,.card dd,.context p,.sources p,.sources a,.contextLink,.frequency { color:#e0d0e9; }
+.card h3,.card dt,.context h2,.sources h2,.sectionHeading h2,.footer a { color:#f0ddfa; font-weight:400; }
+.sectionHeading > :global(.eyebrow) { color:#d6bbE8; }.back { color:#f2e4f8; background:#4a3a58d9; border-color:#c9a7dd80; text-shadow:none; top:100px; }
+.chakraNav a { color:#e5d3ef; font-weight:400; }.chakraNav a:hover { color:#fff; background:#b88dd52e; }.chakraNav a[aria-current='page'] { color:#fff; background:color-mix(in srgb,var(--chakra-color) 35%,#43304f); border-color:#d7b2ec; box-shadow:0 0 18px color-mix(in srgb,var(--chakra-color) 30%,transparent); }
+.balanced { border-color:color-mix(in srgb,var(--chakra-color),#e4c4f4 50%); }.footer { margin-top:35px; }.frequency { color:#efdbff; }.contextLink:hover { color:#fff; }
+@media(min-width:1600px) { .page::before { height:700px; }.header { min-height:490px; } }
+@media(max-width:650px) { .page { padding-top:110px; }.page::before { height:660px; background-position:24% top; opacity:.55; }.header { min-height:480px; margin-left:0; padding:130px 0 30px; }.chakraEmblem { width:100px; height:100px; }.header h1 { font-size:31px; }.back { top:90px; }.introduction { margin-top:0; } }
+
+/* The reference's luminous geometry, carried through every chakra. */
+.page { background:#302b34; color:#eadfed; padding-top:125px; }
+.page::before { inset:76px 0 auto; height:650px; background:linear-gradient(0deg,#302b34,transparent 60%),linear-gradient(90deg,#302b3444,#302b34aa 65%),url('/images/sanctuary-ref-hero-v1.webp') center top / cover; }
+.header { min-height:440px; padding:30px 20px 35px; margin-left:35%; text-align:center; }
+.chakraEmblem { width:150px; height:150px; margin:0 auto 22px; color:color-mix(in srgb,var(--chakra-color),#f4dfff 50%); filter:drop-shadow(0 0 18px var(--chakra-color)); }
+.header h1 { font-size:clamp(30px,4vw,50px); letter-spacing:.06em; color:#f4e8fa; }
+.affirmation { color:#e2c8f1; }
+.introduction,.card,.context,.sources,.chakraNav,.footer { background:linear-gradient(125deg,#65536bc4,#3b3145ed); border-color:#d0b0e16b; box-shadow:inset 0 1px #fff3,0 12px 35px #180f252e; color:#eadfed; }
+.introduction::after,.card::after,.context::after,.sources::after,.chakraNav::after { background:linear-gradient(130deg,#e5c7fa88,#b698cd33,#d2afeb77); }
+.intro,.card p,.card dd,.context p,.sources p,.sources a,.contextLink,.frequency { color:#e0d0e9; }
+.card h3,.card dt,.context h2,.sources h2,.sectionHeading h2,.footer a { color:#f0ddfa; font-weight:400; }
+.sectionHeading > :global(.eyebrow) { color:#d6bbE8; }.back { color:#f2e4f8; background:#4a3a58d9; border-color:#c9a7dd80; text-shadow:none; top:100px; }
+.chakraNav a { color:#e5d3ef; font-weight:400; }.chakraNav a:hover { color:#fff; background:#b88dd52e; }.chakraNav a[aria-current='page'] { color:#fff; background:color-mix(in srgb,var(--chakra-color) 35%,#43304f); border-color:#d7b2ec; box-shadow:0 0 18px color-mix(in srgb,var(--chakra-color) 30%,transparent); }
+.balanced { border-color:color-mix(in srgb,var(--chakra-color),#e4c4f4 50%); }.footer { margin-top:35px; }.frequency { color:#efdbff; }.contextLink:hover { color:#fff; }
+@media(min-width:1600px) { .page::before { height:700px; }.header { min-height:490px; } }
+@media(max-width:650px) { .page { padding-top:110px; }.page::before { height:660px; background-position:24% top; opacity:.55; }.header { min-height:480px; margin-left:0; padding:130px 0 30px; }.chakraEmblem { width:100px; height:100px; }.header h1 { font-size:31px; }.back { top:90px; }.introduction { margin-top:0; } }

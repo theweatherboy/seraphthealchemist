@@ -1,0 +1,98 @@
+/* Public sanctuary: charcoal stone, lavender glass, and clear reading surfaces. */
+.lavender-sanctuary,.lavender-sanctuary.parchment-site {
+  --color-text:#eee7f1; --color-muted:#cfc2d4; --color-gold:#e3cbe9; --color-seraphic-gold:#e3cbe9;
+  --color-moon-ivory:#f7eff8; --color-obsidian:#302b34; --color-void:#342d3c; --color-void-purple:#42374d;
+  --color-glass:#463b50cc; --color-glass-border:#d9bcea55;
+  --paper-surface:#38313fe8; --paper-border:#c3a5d25c; --paper-shadow:0 16px 45px #160f2233;
+  --pearl-lustre:linear-gradient(125deg,#65556dbd,#403648db 65%,#74617c99);
+  --pearl-rim:linear-gradient(130deg,#e9d6f1aa,#c4a1dc44,#d3b4e4aa); --pearl-shadow:inset 0 1px #f7eaff40,0 12px 35px #100d182e;
+  --text:#eee7f1; --muted:#cfc2d4;
+  background:#302b34; color:#eee7f1; font-family:var(--font-inter),sans-serif;
+}
+.lavender-sanctuary.parchment-site #main-content { background:transparent; border:0; box-shadow:none; width:100%; margin:0; }
+.lavender-sanctuary.parchment-site #main-content::before,.lavender-sanctuary.parchment-site #main-content::after,.lavender-sanctuary.midnight-interiors::before { display:none; }
+.lavender-sanctuary[data-folio]::before { display:block; content:''; position:absolute; inset:88px 0 auto; height:780px; pointer-events:none; background:linear-gradient(0deg,#302b34,transparent 45%),linear-gradient(90deg,#302b3426,#302b3473 45%,#302b3426),var(--folio-art) center -130px / cover no-repeat; mask-image:linear-gradient(#000 70%,transparent); }
+.lavender-sanctuary[data-folio='services']::before { display:none; }
+.lavender-sanctuary.parchment-site:is([data-folio='account'],[data-folio='support']) #main-content { background:transparent; }
+.lavender-sanctuary.parchment-site[data-folio='support'] #main-content > div > div { background:#3d3444e8; border-color:#c9addc66; border-radius:28px; }
+.lavender-sanctuary #main-content :is(.text-gold,.text-seraphic-gold,.text-moon-ivory,.text-text) { color:#eee3f3; }
+.lavender-sanctuary #main-content .text-muted { color:#d7cadc; }
+.lavender-sanctuary #main-content .eyebrow { color:#e2c9e9; }
+.lavender-sanctuary.parchment-site #main-content h1 { color:#f5ecf6; text-shadow:0 3px 20px #251e30; }
+.lavender-sanctuary.parchment-site #main-content h1::after { color:#d5b4e8; }
+.lavender-sanctuary #main-content .folio-opening { min-height:420px; padding:75px 20px 55px; margin:0 auto 30px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.lavender-sanctuary #main-content .folio-opening h1 { color:#f5ecf6; font:400 clamp(34px,4.5vw,64px)/1.25 var(--font-cinzel),serif; letter-spacing:.09em; text-shadow:0 2px 24px #292230; max-width:700px; }
+.lavender-sanctuary #main-content .folio-opening > p { color:#ece1ef; max-width:540px; line-height:1.8; font-size:15px; margin-inline:auto; }
+.lavender-sanctuary #main-content .folio-opening > .eyebrow { font-size:10px; letter-spacing:.3em; }
+.lavender-sanctuary.parchment-site:is([data-folio='birth-chart'],[data-folio='journal']) #main-content .folio-opening > p:not(.eyebrow) { background:none; text-shadow:0 2px 12px #302438; }
+.lavender-sanctuary #main-content :is(.bg-glass,.account-panel,.review-group,.reviews-empty,.parchment-panel,.guest-review-panel,.contact-booking,.explorePanel),
+.lavender-sanctuary.parchment-site #main-content :is(.bg-glass,.account-panel,.review-group,.reviews-empty,.parchment-panel) { background:linear-gradient(125deg,#65556bc9,#3b3245ed 65%,#4b3e57e6); border:1px solid #d4bce26b; border-radius:24px; box-shadow:inset 0 1px 1px #f9ecff33,0 18px 40px #17101f40; backdrop-filter:blur(20px); color:#eee4f2; }
+.lavender-sanctuary.parchment-site #main-content .folio-opening > p { background:none; text-shadow:none; font-family:var(--font-inter),sans-serif; }
+.lavender-sanctuary #main-content :is(.account-panel,.review-group,.guest-review-panel,.contact-glass,.explorePanel) :is(h2,h3,label,legend,strong) { color:#f1ddfa; }
+.lavender-sanctuary.parchment-site #main-content :is(.bg-glass,.account-panel,.review-group) h2 { color:#f1ddfa; }
+.lavender-sanctuary #main-content .bg-glass h2 { font-family:var(--font-cinzel),serif; font-weight:400; }
+.lavender-sanctuary.parchment-site[data-folio='support'] #main-content > div { padding-block:140px 70px; }
+.lavender-sanctuary.parchment-site[data-folio='support'] #main-content > div > div { padding:clamp(24px,5vw,56px); }
+.lavender-sanctuary #main-content .account-page { padding-top:140px; }
+.lavender-sanctuary #main-content :is(.account-panel,.review-group,.guest-review-panel,.contact-glass,.explorePanel) :is(p,small,time,.account-fine-print) { color:#ded1e4; }
+.lavender-sanctuary #main-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { color:#f5eafa; background:#302837d9; border:1px solid #baa0cc80; border-radius:10px; box-shadow:inset 0 1px 3px #1e142033; color-scheme:dark; }
+.lavender-sanctuary #main-content :is(input,textarea)::placeholder { color:#bdacc7; opacity:1; }
+.lavender-sanctuary #main-content select option { background:#342b3e; color:#f5eafa; }
+.lavender-sanctuary #main-content :is(a,button,input,textarea,select,summary):focus-visible { outline:2px solid #edc9ff; outline-offset:4px; }
+.lavender-sanctuary #main-content :is(.pearl-button,.account-button,.explorePrimary,.contact-glass button[type=submit]),.lavender-button { display:inline-flex; align-items:center; justify-content:center; gap:18px; min-height:46px; padding:12px 24px; border:1px solid #e3c7f4; border-radius:999px; background:linear-gradient(115deg,#dfcaed,#b99ace); color:#302239; -webkit-text-fill-color:currentColor; text-shadow:none; box-shadow:inset 0 1px #fff6,0 0 22px #cca1f02b; font:500 13px var(--font-inter),sans-serif; text-transform:none; letter-spacing:.02em; }
+.lavender-sanctuary #main-content :is(.pearl-button,.account-button,.contact-glass button[type=submit])::before { display:none; }
+.lavender-button:hover { box-shadow:0 0 26px #d6adf066; background:#e6cff5; }
+.lavender-sanctuary #main-content :is(.reviews-footer a,.reviews-empty a,.account-fine-print a,.weave-disclosure,.contextLink) { color:#e1c0f0; }
+.lavender-sanctuary #main-content .service-glass { border-radius:70px 70px 22px 22px; padding:42px 28px 28px; }
+.lavender-sanctuary #main-content .service-glass h3 { font:400 24px/1.3 var(--font-cinzel),serif; }
+.lavender-sanctuary #main-content .service-glass p { font-size:14px; line-height:1.8; }
+.lavender-sanctuary #main-content .service-glass .text-right { margin-left:10px; }
+.lavender-sanctuary #main-content .service-glass .text-right { flex-shrink:0; white-space:nowrap; }
+.lavender-sanctuary #main-content .service-glass h3 { overflow-wrap:anywhere; }
+.chakra-paths { position:relative; display:flex; align-items:center; gap:24px; padding:22px 28px; border:1px solid #dac1e670; border-radius:28px; background:linear-gradient(115deg,#65556ca6,#3d3446bf); backdrop-filter:blur(20px); box-shadow:inset 0 1px #fff3,0 8px 24px #21172633; }
+.chakra-paths-title { flex-shrink:0; font-size:10px; line-height:2; text-transform:uppercase; letter-spacing:.25em; color:#f1e6f4; }
+.chakra-paths > div { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:16px; width:100%; }
+.chakra-paths > div > a { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; min-width:0; font-size:9px; letter-spacing:.1em; color:#eee3f5; }
+.chakra-paths svg { width:40px; height:40px; color:color-mix(in srgb,var(--chakra-glow),#f3dfff 40%); filter:drop-shadow(0 0 7px var(--chakra-glow)); transition:transform .2s; }
+.chakra-paths a:hover svg { transform:scale(1.12); }
+.sanctuary-services { position:relative; isolation:isolate; padding:115px 24px 80px; }
+.sanctuary-services::before { content:''; position:absolute; inset:76px 0 auto; height:770px; z-index:-1; background:linear-gradient(0deg,#302b34,transparent 50%),url('/images/sanctuary-ref-services-v1.webp') center top / cover; }
+.services-opening { min-height:370px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; max-width:600px; margin:auto; padding:35px 0; }
+.services-opening h1 { font:400 clamp(40px,5vw,70px)/1.2 var(--font-cinzel),serif; letter-spacing:.2em; margin:15px 0; }
+.services-opening > p:last-child { font-size:14px; line-height:1.9; }
+.services-subtitle { text-transform:uppercase; font-size:10px; letter-spacing:.32em; margin:12px 0 22px; }
+.services-content { max-width:1240px; margin:auto; }
+.service-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:45px 0 80px; }
+.service-paths > a { display:flex; flex-direction:column; align-items:center; text-align:center; padding:48px 24px 28px; min-height:320px; border:1px solid #c7a8db88; border-radius:150px 150px 12px 12px; background:radial-gradient(ellipse at 50% 100%,#cba5e64d,transparent 60%),linear-gradient(140deg,#5a4d63b3,#342c3dcc); box-shadow:inset 0 1px 6px #ead2ff33,0 12px 28px #1f182e33; }
+.service-paths > a > svg { color:#e5c5f5; filter:drop-shadow(0 0 12px #c59ce5); margin-bottom:25px; }
+.service-paths h2,.service-category h2,.journey-banner h2 { font:400 clamp(25px,3vw,38px)/1.3 var(--font-cinzel),serif; letter-spacing:.06em; }
+.service-paths p { color:#dbcce3; margin:12px 0 25px; font-size:13px; }
+.service-paths span { display:flex; gap:18px; align-items:center; font-size:12px; margin-top:auto; border-top:1px solid #d9bfe44d; padding-top:18px; }
+.service-paths a:hover { border-color:#e6c4ff; box-shadow:0 0 28px #cba3e233; }
+.service-category { scroll-margin-top:110px; margin:75px 0; }
+.service-category > header { text-align:center; margin-bottom:32px; }.service-category .eyebrow { font-size:10px; letter-spacing:.25em; margin-bottom:12px; }
+.service-catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.journey-banner { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:38px; border:1px solid #cdb4e066; border-radius:26px; background:linear-gradient(90deg,#45344dde,#45344d99),url('/images/sanctuary-ref-vision-v1.webp') center / cover; }.journey-banner p { font-size:13px; line-height:1.8; margin:12px 0; }.journey-banner .lavender-button { flex-shrink:0; }
+.contact-layout { max-width:1120px; }.contact-columns { display:grid; grid-template-columns:.85fr 1.15fr; gap:28px; text-align:left; }.contact-booking { padding:38px; scroll-margin-top:110px; }.contact-booking > svg { color:#dfb7f4; margin-bottom:25px; filter:drop-shadow(0 0 10px #d1a0f5); }
+.contact-layout h2 { font:400 27px/1.3 var(--font-cinzel),serif; letter-spacing:.1em; margin-bottom:20px; }.contact-booking p { font-size:14px; line-height:1.9; color:#dacde1; }.booking-steps { margin:30px 0; }.booking-steps p { padding:16px 0; border-bottom:1px solid #d8b9e32e; }.booking-steps span { margin-right:15px; color:#e4c5f5; }.contact-account { display:flex; align-items:center; gap:10px; margin-top:25px; font-size:12px; color:#d6bee3; }.contact-intents { display:flex; justify-content:center; gap:60px; margin:5px 0 45px; }.contact-intents a { display:flex; flex-direction:column; align-items:center; gap:14px; font-size:10px; text-transform:uppercase; letter-spacing:.13em; }.contact-intents svg { width:32px; height:32px; stroke-width:1; color:#e0bcf3; }.contact-intents a:hover { color:#e6baff; }.contact-glass-stage { scroll-margin-top:110px; }.lavender-sanctuary .contact-glass-stage::after { background:linear-gradient(120deg,#e4c9f6,#6e537e,#e4c9f6); }
+.chakra-overview { padding:120px 28px 75px; position:relative; isolation:isolate; }.chakra-overview::before { content:''; position:absolute; inset:76px 0 auto; z-index:-1; height:790px; background:linear-gradient(0deg,#302b34,transparent 55%),url('/images/sanctuary-ref-hero-v1.webp') center top / cover; }
+.chakra-opening { max-width:500px; margin:0 auto 65px; min-height:420px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }.chakra-opening h1 { font:400 clamp(34px,4.2vw,60px)/1.3 var(--font-cinzel),serif; letter-spacing:.12em; margin:20px 0; }.chakra-opening > p { font-size:14px; line-height:1.9; margin:0 0 25px; }.chakra-opening .eyebrow { font-size:9px; letter-spacing:.2em; }
+.chakra-arches { max-width:1300px; margin:auto; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:14px; scroll-margin-top:120px; }.chakra-arches > a { display:flex; align-items:center; flex-direction:column; min-height:245px; padding:28px 8px 20px; text-align:center; border:1px solid color-mix(in srgb,var(--chakra-glow),#dcc3ec 60%); border-radius:90px 90px 8px 8px; background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--chakra-glow) 30%,transparent),transparent 65%),#3b313ed9; box-shadow:inset 0 -4px 10px #ecd7ff22; }.chakra-arches svg:first-child { width:65px; height:65px; color:color-mix(in srgb,var(--chakra-glow),#f5e8ff 40%); filter:drop-shadow(0 0 12px var(--chakra-glow)); margin-bottom:20px; }.chakra-arches h2 { font-size:12px; text-transform:uppercase; letter-spacing:.07em; }.chakra-arches p { color:#d6c4df; font-size:10px; margin:10px 0 25px; }.chakra-arches svg:last-child { margin-top:auto; }.chakra-arches a:hover { box-shadow:0 0 22px color-mix(in srgb,var(--chakra-glow) 45%,transparent); }.chakra-overview-note { max-width:650px; text-align:center; margin:45px auto 0; color:#cfbfd7; font-size:13px; line-height:1.8; }
+.lavender-sanctuary.midnight-interiors[data-folio='explore'] #main-content::before { display:none; }
+.lavender-sanctuary.midnight-interiors[data-folio='explore'] .explorePanel { background:#403549e8; border-color:#d0b1e366; }.lavender-sanctuary.midnight-interiors[data-folio='explore'] :is(.exploreOption,.exploreMatch) { background:#55426055; border-color:#b79ac65c; color:#f2e5f8; }.lavender-sanctuary.midnight-interiors[data-folio='explore'] .exploreOption:has(input:checked) { background:#77558e66; border-color:#e4b6ff; box-shadow:inset 0 0 0 1px #e4b6ff; }
+@media(max-width:1000px) { .chakra-paths { flex-direction:column; gap:15px; }.chakra-paths-title br { display:none; }.chakra-paths > div { gap:10px; }.service-catalog { grid-template-columns:repeat(2,minmax(0,1fr)); }.chakra-arches { grid-template-columns:repeat(5,minmax(0,1fr)); }.service-paths { gap:16px; }.contact-columns { grid-template-columns:1fr 1fr; }.contact-booking { padding:28px; } }
+@media(max-width:650px) {
+ .lavender-sanctuary.parchment-site[data-folio='support'] #main-content > div { padding:110px 16px 45px; }
+ .lavender-sanctuary #main-content .account-page { padding-top:110px; }
+ .lavender-sanctuary #main-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+ .contact-glass p a { overflow-wrap:anywhere; }
+ .lavender-sanctuary[data-folio]::before { inset-block-start:76px; height:620px; background-position:24% top; opacity:.6; }
+ .lavender-sanctuary #main-content .folio-opening { min-height:390px; padding:160px 5px 25px; }.lavender-sanctuary #main-content .folio-opening h1 { font-size:34px; letter-spacing:.06em; }.lavender-sanctuary #main-content .folio-opening > p { font-size:14px; }
+ .chakra-paths { padding:20px 12px; border-radius:22px; }.chakra-paths > div { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 12px; }.chakra-paths svg { width:38px; height:38px; }.chakra-paths > div > a { font-size:10px; }
+ .sanctuary-services { padding:90px 16px 50px; }.sanctuary-services::before { height:650px; background-position:center top; background-size:auto 600px; }.services-opening { padding-top:165px; min-height:440px; }.services-opening h1 { font-size:42px; }.services-opening > p:last-child { font-size:13px; }.services-subtitle { font-size:9px; letter-spacing:.19em; }
+ .service-paths { grid-template-columns:1fr; gap:18px; margin:30px 0 50px; }.service-paths > a { min-height:0; border-radius:28px; padding:24px; }.service-paths > a > svg { width:35px; height:35px; margin-bottom:12px; }.service-paths h2 { font-size:25px; }.service-paths p { margin:10px 0 15px; }.service-catalog { grid-template-columns:1fr; }.service-category { margin:50px 0; }.journey-banner { flex-direction:column; align-items:flex-start; padding:26px; }
+ .contact-columns { grid-template-columns:1fr; gap:22px; }.contact-intents { gap:22px; margin-bottom:30px; }.contact-intents a { font-size:8px; letter-spacing:.07em; }.contact-layout h2 { font-size:24px; }.contact-booking { padding:28px; }
+ .chakra-overview { padding:100px 18px 55px; }.chakra-opening { padding-top:190px; min-height:540px; margin-bottom:40px; }.chakra-overview::before { background-position:24% top; height:620px; opacity:.7; }.chakra-arches { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 10px; }.chakra-arches > a { min-height:220px; }.chakra-arches svg:first-child { width:50px; height:50px; }.chakra-arches h2 { font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .chakra-paths svg { transition:none; }.chakra-paths a:hover svg { transform:none; } }
+@media print { .lavender-sanctuary,.lavender-sanctuary.parchment-site #main-content { background:#fff; color:#111; }.lavender-sanctuary::before { display:none; } }

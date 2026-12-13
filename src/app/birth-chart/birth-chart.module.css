@@ -130,3 +130,12 @@
  font-family:var(--glass-type);
 }
 .page :is(input,select,button,label) { font-family:var(--glass-type); }
+
+.page { color:#eadfee; }
+.page :is(.eyebrow,.intro,.forecastNote,.forecastNote strong,.form label,.citySearch,.locationMessage,.selectedPlace,.yearNotice,.yearNotice span:first-child,.privacy,.resultHeading>p:last-child,.sectionTitle>p:last-child,.angles span,.angles p,.planet p,.events p,.planet small,.houseGrid span,.note,.aspectList span,.aspectList>p,.growthCard>span,.growthCard p,.events time,.events article>span,.events small,.transitControls,.empty,.disclaimer,.credit,.credit a,.footer,.savedDetails p,.savedDetails a,.saveConsent) { color:#ded0e6; }
+.page :is(.hero h1,.resultHeading h2,.sectionTitle h2,.infoCard h2,.angles strong,.planet h3,.events h3,.growthCard h3,.savedDetails h2) { color:#f1def9; text-shadow:none; }
+.page :is(.forecastNote,.yearNotice,.placeOptions) { background:#4a3859d9; border-color:#c6a1dc66; border-radius:14px; }
+.page .form,.page .savedDetails,.page .angles article,.page .planet,.page .infoCard,.page .growthCard,.page .events article { background:linear-gradient(125deg,#5b4865d9,#382d43ee); border-color:#c8a5dc66; }
+.page :is(.submit,.searchCity,.savedActions button,.saveButton,.moreTransits,.transitControls button) { background:linear-gradient(115deg,#dfcaed,#b99ace); color:#302239; border-color:#e3c7f4; }
+.page .placeOptions button { color:#f2e1fa; border-color:#b38acc33; }.page .placeOptions button:hover,.page .placeOptions button[aria-selected=true] { background:#75508e; }
+.page .glyph,.page .events .transitMark { color:#e1b6f9; border-color:#caa1df66; }.page .error { color:#ffbdcb; }
