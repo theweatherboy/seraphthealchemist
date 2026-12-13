@@ -15,8 +15,10 @@ type NatalChart = {
   aspects: { a: string; b: string; type: string; angle: number; delta: number; applying: boolean }[];
   partOfFortune?: { lon: number; signIndex: number; sign: string; degInSign: number; house: number };
 };
-type Transit = { kind: 'aspect'; date: string; exactAt: string; body: string; target: string; aspect: string; exactness: number; significance: string; phase: string };
-type MonthlySky = { key: string; sampleDate: string; positions: { body: string; sign: string; house: number | null; retrograde: boolean }[] };
+type Transit = { kind: 'aspect'; date: string; exactAt: string; body: string; target: string; aspect: string; exactness: number; significance: string; phase: string; sign: string; degInSign: number; house: number | null };
+type MonthlyPosition = { body: string; longitude: number; sign: string; degInSign: number; house: number | null; retrograde: boolean };
+type MonthlyShift = { body: string; kind: 'sign' | 'house'; date: string; exactAt: string; from: string; to: string; sign: string; degInSign: number; house: number | null };
+type MonthlySky = { key: string; sampleDate: string; positions: MonthlyPosition[]; shifts: MonthlyShift[] };
 
 const GEO_API = 'https://api.cosmyday.com';
 const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -69,7 +71,7 @@ function houseForLongitude(longitude: number, cusps: number[]) {
   return null;
 }
 
-function monthlySky(chart: NatalChart, start: Date, end: Date): MonthlySky[] {
+function monthlySky(chart: NatalChart, start: Date, end: Date, timezone: string): MonthlySky[] {
   const records: MonthlySky[] = [];
   let monthStart = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
   while (monthStart < end) {
@@ -79,11 +81,43 @@ function monthlySky(chart: NatalChart, start: Date, end: Date): MonthlySky[] {
     if (spanEnd > spanStart) {
       const sample = new Date(spanStart + Math.floor((spanEnd - spanStart) / 2));
       const positions = MOVING_BODIES.filter(item => item.name !== 'Moon').map(item => {
-        const longitude = longitudeOf(item.body, sample);
+        const longitude = normalize(longitudeOf(item.body, sample));
         const nextLongitude = longitudeOf(item.body, new Date(sample.getTime() + 86400000));
-        return { body: item.name, sign: SIGNS[Math.floor(normalize(longitude) / 30)], house: houseForLongitude(longitude, chart.cusps), retrograde: signedAngle(nextLongitude - longitude) < 0 };
+        return { body: item.name, longitude, sign: SIGNS[Math.floor(longitude / 30)], degInSign: longitude % 30, house: houseForLongitude(longitude, chart.cusps), retrograde: signedAngle(nextLongitude - longitude) < 0 };
       });
-      records.push({ key: `${monthStart.getUTCFullYear()}-${String(monthStart.getUTCMonth() + 1).padStart(2, '0')}`, sampleDate: isoDate(sample), positions });
+      const shifts: MonthlyShift[] = [];
+      const day = 24 * 60 * 60 * 1000;
+      for (const moving of MOVING_BODIES.filter(item => item.name !== 'Moon')) {
+        let leftTime = spanStart;
+        const startLongitude = normalize(longitudeOf(moving.body, new Date(leftTime)));
+        let leftSign = SIGNS[Math.floor(startLongitude / 30)];
+        let leftHouse = houseForLongitude(startLongitude, chart.cusps);
+        for (let rightTime = Math.min(leftTime + day, spanEnd); rightTime <= spanEnd; rightTime = Math.min(rightTime + day, spanEnd)) {
+          const rightLongitude = normalize(longitudeOf(moving.body, new Date(rightTime)));
+          const rightSign = SIGNS[Math.floor(rightLongitude / 30)];
+          const rightHouse = houseForLongitude(rightLongitude, chart.cusps);
+          for (const kind of ['sign', 'house'] as const) {
+            const before = kind === 'sign' ? leftSign : leftHouse;
+            const after = kind === 'sign' ? rightSign : rightHouse;
+            if (before === after) continue;
+            let low = leftTime, high = rightTime;
+            while (high - low > 30 * 60 * 1000) {
+              const middle = Math.floor((low + high) / 2);
+              const longitude = normalize(longitudeOf(moving.body, new Date(middle)));
+              const value = kind === 'sign' ? SIGNS[Math.floor(longitude / 30)] : houseForLongitude(longitude, chart.cusps);
+              if (value === before) low = middle; else high = middle;
+            }
+            const exactAt = new Date(high).toISOString();
+            const longitude = normalize(longitudeOf(moving.body, new Date(high)));
+            const sign = SIGNS[Math.floor(longitude / 30)];
+            const house = houseForLongitude(longitude, chart.cusps);
+            shifts.push({ body: moving.name, kind, date: localDateTime(high, timezone).date, exactAt, from: String(before), to: String(after), sign, degInSign: longitude % 30, house });
+          }
+          if (rightTime === spanEnd) break;
+          leftTime = rightTime; leftSign = rightSign; leftHouse = rightHouse;
+        }
+      }
+      records.push({ key: `${monthStart.getUTCFullYear()}-${String(monthStart.getUTCMonth() + 1).padStart(2, '0')}`, sampleDate: isoDate(sample), positions, shifts: shifts.sort((a, b) => a.exactAt.localeCompare(b.exactAt)) });
     }
     monthStart = nextMonth;
   }
@@ -180,6 +214,7 @@ function calculateTransits(chart: NatalChart, start: Date, end: Date, timezone: 
               exactTime = Math.floor((leftTime + rightTime) / 2);
             }
             const local = localDateTime(exactTime, timezone);
+            const exactLongitude = normalize(longitudeOf(moving.body, new Date(exactTime)));
             const key = `${moving.name}|${target.name}|${aspect.name}|${Math.round(exactTime / 60_000)}`;
             if (known.has(key)) continue;
             known.add(key);
@@ -187,6 +222,7 @@ function calculateTransits(chart: NatalChart, start: Date, end: Date, timezone: 
               kind: 'aspect', date: local.date, exactAt: new Date(exactTime).toISOString(), body: moving.name,
               target: target.name, aspect: aspect.name, exactness: 0,
               significance: 'Exact transit to a natal placement', phase: 'exact',
+              sign: SIGNS[Math.floor(exactLongitude / 30)], degInSign: exactLongitude % 30, house: houseForLongitude(exactLongitude, chart.cusps),
             });
           }
         }
@@ -253,7 +289,7 @@ export async function POST(request: Request) {
     const from = new Date();
     const to = addMonths(from, months);
     const transits = calculateTransits(chart, from, to, timezone);
-    const skyByMonth = monthlySky(chart, from, to);
+    const skyByMonth = monthlySky(chart, from, to, timezone);
     const houseCusps = chart.cusps.map((cusp, index) => ({ house: index + 1, position: zodiac(cusp) }));
 
     return NextResponse.json({

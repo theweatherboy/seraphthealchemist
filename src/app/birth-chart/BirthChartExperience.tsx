@@ -15,15 +15,18 @@ type ChartData = {
   planets: Record<string, Planet>;
   aspects: { a: string; b: string; type: string; angle: number; delta: number; applying: boolean }[];
 };
-type Transit = { kind: string; date: string; exactAt: string; body: string; target: string; aspect: string; exactness?: number; significance?: string; phase?: string };
+type Transit = { kind: string; date: string; exactAt: string; body: string; target: string; aspect: string; exactness?: number; significance?: string; phase?: string; sign: string; degInSign: number; house: number | null };
 type PlaceChoice = BirthPlace;
-type MonthlySky = { key: string; sampleDate: string; positions: { body: string; sign: string; house: number | null; retrograde: boolean }[] };
+type MonthlyShift = { body: string; kind: 'sign' | 'house'; date: string; exactAt: string; from: string; to: string; sign: string; degInSign: number; house: number | null };
+type MonthlySky = { key: string; sampleDate: string; positions: { body: string; longitude: number; sign: string; degInSign: number; house: number | null; retrograde: boolean }[]; shifts: MonthlyShift[] };
 type Reading = { chart: ChartData; transits: Transit[]; place: string; from: string; to: string; months: number; monthlySky: MonthlySky[]; timezone: string | null; houseCusps: { house: number; position: string }[] };
+type LifePurposeResult = { answer: string; metadata: { system: string; letters: string[]; nameParts: { name: string; letters: string[]; total: number; number: number }[]; nameTotal: number; nameNumber: number; innerMotivationNumber: number; outwardExpressionNumber: number; birthDateDigitSum: number; lifePathNumber: number; birthDayNumber: number } };
 
 const symbols: Record<string, string> = { Sun: '\u2609', Moon: '\u263e', Mercury: '\u263f', Venus: '\u2640', Mars: '\u2642', Jupiter: '\u2643', Saturn: '\u2644', Uranus: '\u2645', Neptune: '\u2646', Pluto: '\u2647', Chiron: '\u26b7', NorthNode: '\u260a', SouthNode: '\u260b' };
 const meanings: Record<string, string> = { Sun: 'identity and vitality', Moon: 'emotional needs', Mercury: 'thought and expression', Venus: 'love and values', Mars: 'drive and courage', Jupiter: 'growth and faith', Saturn: 'structure and responsibility', Uranus: 'freedom and change', Neptune: 'imagination and ideals', Pluto: 'power and renewal', Chiron: 'healing and integration', NorthNode: 'growth direction', SouthNode: 'familiar strengths', Ascendant: 'identity and first impressions', Asc: 'identity and first impressions', Midheaven: 'calling and public life', MC: 'calling and public life', Descendant: 'partnership and reciprocity', IC: 'home and inner foundations' };
 const transitThemes: Record<string, string> = { Sun: 'visibility and renewed focus', Moon: 'emotional awareness and care', Mercury: 'new ways to think, speak, and learn', Venus: 'values, connection, and receiving', Mars: 'courage, action, and healthy assertion', Jupiter: 'expansion, confidence, and new horizons', Saturn: 'commitment, boundaries, and lasting structure', Uranus: 'authentic change and greater freedom', Neptune: 'imagination, compassion, and discernment', Pluto: 'deep renewal and a more honest use of power', Chiron: 'tender places becoming sources of wisdom', NorthNode: 'movement toward unfamiliar growth', TrueNode: 'movement toward unfamiliar growth', SouthNode: 'releasing patterns that have run their course' };
 const aspectThemes: Record<string, string> = { Conjunction: 'a concentrated beginning or turning point', Conj: 'a concentrated beginning or turning point', Sextile: 'an opening that grows through deliberate action', Square: 'friction that can reveal where change is needed', Trine: 'an available strength that can be developed', Opposition: 'a tension asking for balance and a wider perspective', Quincunx: 'an adjustment between needs that do not naturally align' };
+const houseAreas: Record<number, string> = { 1: 'identity and self-direction', 2: 'income, resources, and values', 3: 'learning, communication, and nearby connections', 4: 'home, family, and inner foundations', 5: 'creativity, pleasure, and romance', 6: 'work routines, service, and wellbeing habits', 7: 'partnerships and agreements', 8: 'shared resources, intimacy, and deep change', 9: 'beliefs, study, and wider horizons', 10: 'career, reputation, and public direction', 11: 'friendships, groups, and long-term hopes', 12: 'rest, retreat, and private inner work' };
 const prompts: Record<string, string> = { Jupiter: 'Where could you make room for growth without overcommitting?', Saturn: 'What steady practice or boundary would help you meet this chapter?', Uranus: 'Where are you ready to choose a more authentic way?', Neptune: 'Which ideals nourish you, and where would clearer boundaries help?', Pluto: 'What are you ready to release so that deeper strength can emerge?', Chiron: 'How might care for a tender place become useful wisdom?', Mars: 'What deserves your energy, and how can you act with intention?', Venus: 'Which relationships and values feel mutual and life-giving?', Mercury: 'What conversation or new perspective could change the pattern?', Sun: 'Where are you being invited to show up more fully?', Moon: 'What feeling is asking to be acknowledged rather than rushed past?' };
 
 function zodiac(longitude: number) {
@@ -65,6 +68,7 @@ function personalMonthNumber(date: string, monthKey: string) {
 }
 function chineseBirthAnimal(date: string) { const year = Number(date.slice(0, 4)); return `${chineseElements[Math.floor(((year - 4) % 10 + 10) % 10 / 2)]} ${chineseAnimals[((year - 4) % 12 + 12) % 12]}`; }
 function monthLabel(key: string) { return new Date(`${key}-15T12:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+function degrees(value: number) { const whole = Math.floor(value); const minutes = Math.floor((value - whole) * 60); return `${String(whole).padStart(2, '0')}°${String(minutes).padStart(2, '0')}′`; }
 
 export default function BirthChartExperience() {
   const [birthDate, setBirthDate] = useState('');
@@ -74,21 +78,31 @@ export default function BirthChartExperience() {
   const [error, setError] = useState('');
   const [selectedPlace, setSelectedPlace] = useState<PlaceChoice | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
+  const [purposeName, setPurposeName] = useState('');
+  const [purposeConsent, setPurposeConsent] = useState(false);
+  const [purposeAvailable, setPurposeAvailable] = useState<boolean | null>(null);
+  const [purposeLoading, setPurposeLoading] = useState(false);
+  const [purposeError, setPurposeError] = useState('');
+  const [purposeResult, setPurposeResult] = useState<LifePurposeResult | null>(null);
   const [includeLunarTransits, setIncludeLunarTransits] = useState(false);
   const [visibleTransitCount, setVisibleTransitCount] = useState(60);
   const resultsRef = useRef<HTMLElement>(null);
   const chartRequest = useRef<AbortController | null>(null);
   const [detailsVersion, setDetailsVersion] = useState(0);
-  useEffect(() => () => { chartRequest.current?.abort(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/birth-chart/life-purpose', { cache: 'no-store', signal: controller.signal }).then(response => response.json()).then(data => setPurposeAvailable(data.available === true)).catch(() => { if (!controller.signal.aborted) setPurposeAvailable(false); });
+    return () => { controller.abort(); chartRequest.current?.abort(); };
+  }, []);
   const clearDetails = useCallback(() => {
     chartRequest.current?.abort(); chartRequest.current = null; setDetailsVersion(value => value + 1);
     setLoading(false);
-    setBirthDate(''); setBirthTime(''); setSelectedPlace(null); setReading(null); setError('');
+    setBirthDate(''); setBirthTime(''); setSelectedPlace(null); setReading(null); setError(''); setPurposeResult(null); setPurposeError(''); setPurposeConsent(false);
   }, []);
   function loadDetails(details: BirthDetails) {
     chartRequest.current?.abort(); chartRequest.current = null; setDetailsVersion(value => value + 1);
     setLoading(false);
-    setBirthDate(details.date); setBirthTime(details.time); setSelectedPlace(details.place); setReading(null); setError('');
+    setBirthDate(details.date); setBirthTime(details.time); setSelectedPlace(details.place); setReading(null); setError(''); setPurposeResult(null); setPurposeError(''); setPurposeConsent(false);
   }
 
   useEffect(() => {
@@ -100,7 +114,7 @@ export default function BirthChartExperience() {
     if (!selectedPlace) { setError('Search for your birth city and select a matching place first.'); return; }
     chartRequest.current?.abort();
     const controller = new AbortController(); chartRequest.current = controller;
-    setLoading(true); setError(''); setReading(null);
+    setLoading(true); setError(''); setReading(null); setPurposeResult(null); setPurposeError(''); setPurposeConsent(false);
     setIncludeLunarTransits(false); setVisibleTransitCount(60);
     const form = new FormData(event.currentTarget);
     try {
@@ -111,6 +125,20 @@ export default function BirthChartExperience() {
       setReading(payload as Reading);
     } catch (caught) { if (!controller.signal.aborted) setError(caught instanceof Error ? caught.message : 'We could not create your chart. Please try again.'); }
     finally { if (chartRequest.current === controller) { chartRequest.current = null; setLoading(false); } }
+  }
+
+  async function submitLifePurpose(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setPurposeLoading(true); setPurposeError(''); setPurposeResult(null);
+    const submittedName = purposeName;
+    const submittedDate = birthDate;
+    setPurposeConsent(false);
+    try {
+      const response = await fetch('/api/birth-chart/life-purpose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: submittedName, date: submittedDate, consent: true }), signal: AbortSignal.timeout(55000) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error ?? 'The reading could not be generated. Please try again.');
+      setPurposeResult(payload as LifePurposeResult);
+    } catch (caught) { setPurposeError(caught instanceof Error ? caught.message : 'The reading could not be generated. Please try again.'); }
+    finally { setPurposeLoading(false); }
   }
 
   const planets = Object.entries(reading?.chart.planets ?? {}).filter((item): item is [string, Planet] => typeof item[1]?.sign === 'string').sort((a, b) => a[1].lon - b[1].lon);
@@ -130,7 +158,10 @@ export default function BirthChartExperience() {
   const chineseAnimal = birthDate ? chineseBirthAnimal(birthDate) : '';
   const monthlyOutlook = reading ? (reading.monthlySky ?? []).map(month => {
     const transits = reading.transits.filter(transit => transit.date.slice(0, 7) === month.key && transit.body !== 'Moon');
-    const highlighted = [...transits].sort((a, b) => Number(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].includes(b.body)) - Number(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].includes(a.body))).slice(0, 2);
+    const highlighted = [...transits].sort((a, b) => Number(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].includes(b.body)) - Number(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].includes(a.body))).slice(0, 4).map(contact => {
+      const contactMonths = (reading.monthlySky ?? []).filter(candidate => reading.transits.some(item => item.date.slice(0, 7) === candidate.key && item.body === contact.body && item.target === contact.target && item.aspect === contact.aspect)).map(candidate => candidate.key);
+      return { ...contact, earlierMonths: contactMonths.filter(key => key < month.key).map(monthLabel), laterMonths: contactMonths.filter(key => key > month.key).map(monthLabel) };
+    });
     const focus = month.positions.filter(position => ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].includes(position.body) && position.house !== null).slice(0, 3);
     return { ...month, number: personalMonthNumber(birthDate, month.key), highlighted, focus, tension: highlighted.find(item => ['Square', 'Opposition', 'Quincunx'].includes(item.aspect)), growth: highlighted.find(item => ['Trine', 'Sextile', 'Conjunction'].includes(item.aspect)) };
   }) : [];
@@ -144,7 +175,7 @@ export default function BirthChartExperience() {
       </header>
       <p className={styles.forecastNote}>Your date, local birth time, and selected birthplace shape your natal chart and personal forecast. Birth details are sent securely to CosmyDay for the natal chart. Saving them to your account is a separate, optional choice below.</p>
       <form className={styles.form} onSubmit={submit}>
-        <BirthDetailFields key={detailsVersion} date={birthDate} time={birthTime} place={selectedPlace} onDate={setBirthDate} onTime={setBirthTime} onPlace={place => { setSelectedPlace(place); setError(''); }} />
+        <BirthDetailFields key={detailsVersion} date={birthDate} time={birthTime} place={selectedPlace} onDate={value => { setBirthDate(value); setPurposeConsent(false); setPurposeResult(null); }} onTime={setBirthTime} onPlace={place => { setSelectedPlace(place); setError(''); }} />
         <label className={styles.forecastChoice}>Forecast window<select value={forecastMonths} onChange={event => setForecastMonths(Number(event.target.value) as 3 | 12)}><option value={3}>Next 3 months</option><option value={12}>Next 12 months</option></select></label>
         <div className={styles.yearNotice}><span>{forecastMonths} months</span><span>Monthly themes and exact transit dates</span></div>
         <button className={styles.submit} type="submit" disabled={loading}>{loading ? 'Calculating your year…' : 'Reveal my chart'} <span aria-hidden="true">→</span></button>
@@ -171,22 +202,41 @@ export default function BirthChartExperience() {
       </div>
 
       <section className={styles.monthlySection}>
-        <div className={styles.sectionTitle}><p className={styles.eyebrow}>Western sky · numerology · Chinese zodiac</p><h2>Your month-by-month outlook</h2><p>Each month brings together the natal houses activated by the sky, exact contacts to your chart, and a personal-month number. Read these as possibilities to reflect on, not fixed predictions.</p></div>
+        <div className={styles.sectionTitle}><p className={styles.eyebrow}>Western sky · numerology · Chinese zodiac</p><h2>Your month-by-month outlook</h2><p>Each month brings together the natal houses activated by the sky, exact contacts to your chart, and a personal-month number. Planet positions are sampled on the date shown; crossing dates use your birthplace timezone and are estimated within about 30 minutes. Read these as possibilities to reflect on, not fixed predictions.</p></div>
         <article className={styles.outlookSummary}><span className={styles.eyebrow}>Your primal astrology lens</span><p>Your {sun?.sign ?? 'Sun'} Sun and {chineseAnimal || 'Chinese zodiac'} birth-year archetype offer two symbolic perspectives on how you meet change. The monthly number adds a numerology theme to consider alongside the transits and houses.</p></article>
         <div className={styles.monthGrid}>{monthlyOutlook.map(month => {
           const lead = month.highlighted[0];
-          const leadPosition = lead ? month.positions.find(position => position.body === lead.body) : undefined;
-          const natalTarget = lead ? reading.chart.planets[lead.target] : undefined;
-          const activeText = month.focus.length ? month.focus.map(item => `${item.body} in ${item.sign}${item.house ? `, activating house ${item.house}` : ''}`).join(' · ') : 'Your natal chart’s house structure provides the backdrop for this month.';
+          const activeText = month.focus.length ? month.focus.map(item => `${item.body} in ${item.sign}${item.house ? `, activating house ${item.house} (${houseAreas[item.house]})` : ''}`).join(' · ') : 'Your natal chart’s house structure provides the backdrop for this month.';
           const watch = month.tension ? `${month.tension.aspect} between transiting ${month.tension.body} and natal ${month.tension.target} may call for patience, boundaries, or a second look.` : month.growth ? `${month.growth.aspect} from transiting ${month.growth.body} to natal ${month.growth.target} can point to an opening worth tending thoughtfully.` : 'Notice where assumptions or commitments need a little more care.';
           return <article className={styles.monthCard} key={month.key}>
             <p className={styles.monthNumber}>Personal month {month.number} · {monthThemes[month.number - 1]}</p><h3>{monthLabel(month.key)}</h3>
-            <p className={styles.monthSky}>{activeText}</p>
-            <p>{lead ? `A notable chart conversation: ${lead.body}${leadPosition ? ` in ${leadPosition.sign}` : ''} ${lead.aspect.toLowerCase()} your natal ${lead.target}${natalTarget?.house ? ` in house ${natalTarget.house}` : ''}, bringing ${transitThemes[lead.body] ?? 'a fresh area of focus'} into view.` : 'A quieter transit month can still be useful for noticing patterns and making room for what matters.'}</p>
+            <p className={styles.monthSky}>Sky sampled {formatDate(month.sampleDate)}: {month.focus.length ? month.focus.map(item => `${item.body} at ${degrees(item.degInSign)} ${item.sign}${item.house ? `, natal house ${item.house} (${houseAreas[item.house]})` : ''}${item.retrograde ? ' (retrograde)' : ''}`).join(' · ') : activeText}</p>
+            {month.highlighted.length ? <div className={styles.contactList}><strong>Contacts to your natal chart</strong>{month.highlighted.map(contact => {
+              const natalPosition = reading.chart.planets[contact.target];
+              const natalLongitude = natalPosition?.lon ?? (contact.target === 'Ascendant' ? reading.chart.ascendant : contact.target === 'Midheaven' ? reading.chart.midheaven : undefined);
+              const houseText = natalPosition?.house ? `, in natal house ${natalPosition.house} (${houseAreas[natalPosition.house]})` : '';
+              const contactMonths = `${contact.earlierMonths.length ? ` This contact was also exact in ${contact.earlierMonths.join(', ')}.` : ''}${contact.laterMonths.length ? ` It returns in ${contact.laterMonths.join(', ')}.` : ''}`;
+              return <p key={`${contact.exactAt}-${contact.body}-${contact.target}`}><strong>{contact.body} at {degrees(contact.degInSign)} {contact.sign}{contact.house ? `, transiting natal house ${contact.house} (${houseAreas[contact.house]})` : ''}</strong> {contact.aspect.toLowerCase()} natal {contact.target}{Number.isFinite(natalLongitude) ? ` at ${zodiac(natalLongitude as number)}` : ''}{houseText} on {formatDate(contact.date)}. {transitThemes[contact.body] ?? 'This planetary theme'} meets {natalMeaning(contact.target)} through {aspectThemes[contact.aspect] ?? 'a meaningful aspect'}.{contactMonths}</p>;
+            })}</div> : <p>No exact planetary-to-natal aspects fall in this month. The position and shift notes show the broader house emphasis.</p>}
+            {!!month.shifts.length && <div className={styles.shiftList}><strong>Shifts this month</strong>{month.shifts.map((shift, index) => <p key={`${shift.exactAt}-${shift.body}-${shift.kind}-${index}`}>{formatDate(shift.date)}: {shift.body} moves {shift.kind === 'sign' ? `from ${shift.from} into ${shift.to}` : `from natal house ${shift.from} (${houseAreas[Number(shift.from)]}) into house ${shift.to} (${houseAreas[Number(shift.to)]})`}{shift.kind === 'sign' && shift.house ? `, activating natal house ${shift.house} (${houseAreas[shift.house]})` : ''} at {degrees(shift.degInSign)} {shift.sign}.</p>)}</div>}
             <p><strong>Primal lens:</strong> Use your {sun?.sign ?? 'Sun'} Sun and {chineseAnimal || 'Chinese zodiac'} birth-year archetype as complementary prompts: what wants expression, and what instinctive strengths can support it?</p>
             <div className={styles.reflection}><strong>Ask yourself</strong><p>{lead ? prompts[lead.body] ?? 'What response would feel intentional here?' : 'What would feel like meaningful progress by the end of this month?'}</p><strong>Look out for</strong><p>{watch}</p></div>
           </article>;
         })}</div>
+      </section>
+
+      <section className={styles.lifePurposeSection}>
+        <div className={styles.sectionTitle}><p className={styles.eyebrow}>A separate numerology reading</p><h2>Explore your life purpose</h2><p>Choose this reading to explore the symbolic letter values in your name alongside your birth-date numbers.</p></div>
+        <form className={styles.lifePurposeForm} onSubmit={submitLifePurpose}>
+          <label>Name (full name preferred)<input autoComplete="name" maxLength={100} minLength={2} required value={purposeName} onChange={event => { setPurposeName(event.target.value); setPurposeConsent(false); setPurposeResult(null); }} placeholder="Enter the name you want read" /></label>
+          <p className={styles.lifeDate}>Using your birth date: <strong>{formatDate(birthDate)}</strong></p>
+          <label className={styles.lifeConsent}><input type="checkbox" required checked={purposeConsent} onChange={event => setPurposeConsent(event.target.checked)} /><span>I choose to send my name and birth date to Groq to generate this reading. The site will not save them with the result.</span></label>
+          <p className={styles.lifePrivacy}>The reading uses Pythagorean A–Z letter values; accented Latin letters are normalized. The interpretation is symbolic and reflective, not a fixed destiny. Your name and date are sent to Groq only after you submit this form and are not stored by this site.</p>
+          {purposeAvailable === false && <p className={styles.lifeStatus} role="status">The reading service is not connected right now.</p>}
+          <button className={styles.submit} type="submit" disabled={!purposeConsent || purposeAvailable !== true || purposeLoading}>{purposeLoading ? 'Reading your numbers…' : 'Read my life purpose'} <span aria-hidden="true">→</span></button>
+          {purposeError && <p className={styles.error} role="alert">{purposeError}</p>}
+        </form>
+        {purposeResult && <article className={styles.purposeResult} aria-live="polite"><p className={styles.eyebrow}>Your requested reading</p><div className={styles.purposeAnswer}>{purposeResult.answer}</div><details className={styles.metadataDetails}><summary>See the name and date values used</summary><p>{purposeResult.metadata.system}</p>{purposeResult.metadata.nameParts.map((part, index) => <p key={`${part.name}-${index}`}><strong>{part.name}:</strong> {part.letters.join(' · ')} = {part.total} → {part.number}</p>)}<p><strong>Full name total:</strong> {purposeResult.metadata.nameTotal} · <strong>Name number:</strong> {purposeResult.metadata.nameNumber} · <strong>Inner motivation:</strong> {purposeResult.metadata.innerMotivationNumber} · <strong>Outward expression:</strong> {purposeResult.metadata.outwardExpressionNumber}</p><p><strong>Birth date digit sum:</strong> {purposeResult.metadata.birthDateDigitSum} · <strong>Life path:</strong> {purposeResult.metadata.lifePathNumber} · <strong>Birth day:</strong> {purposeResult.metadata.birthDayNumber}</p></details></article>}
       </section>
 
       <details className={styles.exactDetails}>
