@@ -96,3 +96,15 @@
 }
 @media(prefers-reduced-motion:reduce) { .chakra-paths svg { transition:none; }.chakra-paths a:hover svg { transform:none; } }
 @media print { .lavender-sanctuary,.lavender-sanctuary.parchment-site #main-content { background:#fff; color:#111; }.lavender-sanctuary::before { display:none; } }
+
+/* Keep the lavender sanctuary continuous across viewport edges and dialogs. */
+body:has(.lavender-sanctuary) { background:#302b34; color:#eee7f1; }
+.payment-dialog { color:#f1e8f5; border:1px solid #d8bce7a6; background:linear-gradient(135deg,#65546edb,#332b3eeF 58%,#594663e8); box-shadow:inset 0 1px #fff4,0 25px 100px #000b,0 0 34px #c69be522; backdrop-filter:blur(30px) saturate(145%); }
+.payment-dialog::backdrop { background:#211b29b8; backdrop-filter:blur(10px); }
+.payment-selection,.payment-content h2 { color:#f2e6f7; }
+.payment-dialog :is(#payment-description,.payment-note,.payment-methods small) { color:#d8cadd; }
+.payment-dialog :is(.payment-note a,.payment-methods a) { color:#f1e1fa; }
+.payment-methods a { border-color:#d5b8e366; background:linear-gradient(125deg,#7a66858c,#43384fd9); box-shadow:inset 0 1px #fff2,0 8px 20px #100b182f; }
+.payment-methods a:hover { border-color:#edcaff; background:#8d70a17a; }
+.payment-close { color:#f1e1fa; background:#ffffff12; border:1px solid #d5b8e366; border-radius:50%; }
+@media(max-width:700px) { body:has(.lavender-sanctuary) { background:#302b34; } }

@@ -25,4 +25,5 @@
   background: #fff4cc; box-shadow: 0 0 5px 2px #ffe4a3c9, 0 0 17px 7px #ffc56870, 0 0 36px 12px #efb65c33;
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .solar-light-layer { display: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { body:has(.solar-light-layer), body:has(.solar-light-layer) * { cursor:none !important; } }
 @media print { .solar-light-layer { display: none; } #main-content :is([data-solar-card], .service-glass, .chakra-paths, .chakra-arches > a, .account-next, .admin-card, .review-entry) { box-shadow: none; } }
