@@ -100,6 +100,8 @@
 /* Keep the lavender sanctuary continuous across viewport edges and dialogs. */
 body:has(.lavender-sanctuary) { background:#302b34; color:#eee7f1; }
 .payment-dialog { color:#f1e8f5; border:1px solid #d8bce7a6; background:linear-gradient(135deg,#65546edb,#332b3eeF 58%,#594663e8); box-shadow:inset 0 1px #fff4,0 25px 100px #000b,0 0 34px #c69be522; backdrop-filter:blur(30px) saturate(145%); }
+.payment-dialog::before { content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:var(--dialog-sun-visible,0); background:radial-gradient(circle 18px at var(--dialog-sun-x,50%) var(--dialog-sun-y,50%),#fffbe7 0 2px,#ffd88fdd 3px,#ffd88f00 100%),radial-gradient(circle 190px at var(--dialog-sun-x,50%) var(--dialog-sun-y,50%),#ffda8f40,#d7a9f322 35%,transparent 74%); }
+.payment-dialog .payment-content { position:relative; z-index:1; }
 .payment-dialog::backdrop { background:#211b29b8; backdrop-filter:blur(10px); }
 .payment-selection,.payment-content h2 { color:#f2e6f7; }
 .payment-dialog :is(#payment-description,.payment-note,.payment-methods small) { color:#d8cadd; }

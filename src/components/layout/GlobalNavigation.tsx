@@ -56,7 +56,7 @@ export default function GlobalNavigation() {
   }, []);
   const show = (href: string) => visible === null || visible.includes(href);
   const close = () => { if (menu.current) menu.current.open = false; };
-  return <header className={[styles.header, home ? styles.light : styles.dark, scrolled ? styles.scrolled : ''].join(' ')}>
+  return <header data-solar-header className={[styles.header, home ? styles.light : styles.dark, scrolled ? styles.scrolled : ''].join(' ')}>
     <a href="#main-content" className={styles.skip}>Skip to content</a>
     <Link href="/" className={styles.brand} aria-label="Seraph the Alchemist home" onClick={close}>
       <Image src="/seraph-golden-logo-v1.png" width={48} height={72} sizes="(max-width: 1000px) 39px, 48px" alt="" />

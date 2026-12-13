@@ -17,12 +17,15 @@ export default function SolarGlow() {
     const preference = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     let frame = 0;
     let active: HTMLElement | null = null;
+    let activeDialog: HTMLDialogElement | null = null;
     let visible = false;
     let x = 0, y = 0, targetX = 0, targetY = 0, lastMove = 0;
 
     const hide = () => {
       visible = false;
       active = null;
+      if (activeDialog) { activeDialog.style.removeProperty('--dialog-sun-x'); activeDialog.style.removeProperty('--dialog-sun-y'); activeDialog.style.removeProperty('--dialog-sun-visible'); }
+      activeDialog = null;
       light.style.opacity = '0';
       edge.style.opacity = '0';
       cancelAnimationFrame(frame);
@@ -50,13 +53,23 @@ export default function SolarGlow() {
     };
     const move = (event: PointerEvent) => {
       const element = event.target instanceof Element ? event.target : null;
-      if (!preference.matches || event.pointerType === 'touch' || !element?.closest('#main-content')) { hide(); return; }
+      const region = element?.closest('#main-content, [data-solar-header], dialog.payment-dialog');
+      if (!preference.matches || event.pointerType === 'touch' || !region) { hide(); return; }
       targetX = event.clientX;
       targetY = event.clientY;
+      const dialog = element?.closest<HTMLDialogElement>('dialog.payment-dialog');
+      if (activeDialog && activeDialog !== dialog) { activeDialog.style.removeProperty('--dialog-sun-x'); activeDialog.style.removeProperty('--dialog-sun-y'); activeDialog.style.removeProperty('--dialog-sun-visible'); }
+      activeDialog = dialog ?? null;
+      if (dialog) {
+        const bounds = dialog.getBoundingClientRect();
+        dialog.style.setProperty('--dialog-sun-x', `${event.clientX - bounds.left}px`);
+        dialog.style.setProperty('--dialog-sun-y', `${event.clientY - bounds.top}px`);
+        dialog.style.setProperty('--dialog-sun-visible', '1');
+      }
       if (!visible) { x = targetX; y = targetY; }
       visible = true;
       lastMove = performance.now();
-      active = element.closest<HTMLElement>(cards);
+      active = element?.closest<HTMLElement>(cards) ?? null;
       if (!frame) frame = requestAnimationFrame(draw);
     };
     const keyboard = (event: KeyboardEvent) => { if (event.key === 'Tab' || event.key === 'Escape') hide(); };
