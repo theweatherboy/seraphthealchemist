@@ -9,7 +9,7 @@ import styles from './earthly-home.module.css';
 import portals from './sanctuary-portals.module.css';
 import { pageMetadata, SITE_URL } from '@/lib/seo';
 
-export const metadata = pageMetadata('/', 'Spiritual Guidance, Tarot & Healing', 'Explore tarot, oracle, astrology, energy healing, and spiritual teachings with Seraph the Alchemist. Find a session or explore the Grimoire.');
+export const metadata = pageMetadata('/', 'Tarot Readings & Energy Healing', 'Explore tarot readings, Reiki and intuitive guidance with Seraph the Alchemist. Compare spiritual sessions or start with a free guide in the Grimoire.');
 
 const offerings = [
   { name: 'Divination', copy: 'Clarity through tarot, oracle, and astrology.', href: '/services#seer', glyph: 'moon' },
@@ -38,7 +38,7 @@ export default function Home() {
         <p className={styles.eyebrow}>A bridge between worlds</p>
         <h1 id="sanctuary-title">Sacred<br />knowledge</h1>
         <p className={styles.script}>for a More Aligned You</p>
-        <p className={styles.description}>Ancient wisdom. Modern tools.<br />A sanctuary for multi-dimensional souls where the mystical meets the practical, and your soul’s wisdom finds a home in the here and now.</p>
+        <p className={styles.description}>Ancient wisdom. Modern tools.<br />Explore tarot readings, Reiki and energy healing with Seraph the Alchemist. Bring a question or simply come as you are.</p>
         <Link className={styles.button} href="#offerings">Explore the offerings <ArrowRight size={19} strokeWidth={1} /></Link>
         <div className={styles.values}>
           <span><Moon strokeWidth={1} />Heal</span>

@@ -21,7 +21,7 @@ export default function SanctuaryServices({ services }: { services: Service[] })
     <header className={styles.opening}>
       <p className="eyebrow">The offerings</p><h1>Services</h1>
       <p className={styles.subtitle}>Readings · Healings · Journeys</p>
-      <p>Sacred offerings to bring clarity, healing, and greater alignment<br />between you, your path, and this present life.</p>
+      <p>Preparing for your first session? Explore <Link className="underline" href="/grimoire/questions-to-ask-tarot">questions to ask in a tarot reading</Link> or learn <Link className="underline" href="/grimoire/first-energy-healing-session">what to expect from energy healing</Link>.</p>
     </header>
     <div className={styles.content}>
       <ChakraPaths />

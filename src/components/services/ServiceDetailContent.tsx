@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { usePayment } from '@/components/ui/PaymentProvider';
 import { Service } from '@/data/services';
 
@@ -10,9 +10,10 @@ export default function ServiceDetailContent({ service }: { service: Service }) 
   return (
     <div className="relative pt-32 pb-20 px-4 w-full min-h-screen">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+        <nav aria-label="Breadcrumb" className="mb-6 text-gold">
+          <Link href="/services" className="underline">Services</Link> / <span aria-current="page">{service.title}</span>
+        </nav>
+        <div
           className="relative p-8 md:p-12 rounded-[var(--border-radius-lg)] bg-glass border border-glass-border backdrop-blur-[var(--blur-glass)] shadow-2xl"
         >
           {/* Header */}
@@ -99,7 +100,7 @@ export default function ServiceDetailContent({ service }: { service: Service }) 
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
