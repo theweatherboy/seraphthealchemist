@@ -3,6 +3,7 @@ import ServiceDetailContent from '@/components/services/ServiceDetailContent';
 import { notFound } from 'next/navigation';
 import { pageMetadata, SITE_URL } from '@/lib/seo';
 import { cache } from 'react';
+import { serviceTopic } from './topics';
 
 const getService = cache(async (slug: string) => {
   const service = (await getServices()).find(item => item.slug === slug);
@@ -13,7 +14,8 @@ const getService = cache(async (slug: string) => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = await getService(slug);
-  return pageMetadata(`/services/${encodeURIComponent(slug)}`, service.title, service.description);
+  const topic = serviceTopic(service);
+  return pageMetadata(`/services/${encodeURIComponent(slug)}`, topic?.title ?? service.title, topic?.description ?? service.description);
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -39,6 +41,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-    <ServiceDetailContent service={service} />
+    <ServiceDetailContent service={service} topic={serviceTopic(service)} />
   </>;
 }

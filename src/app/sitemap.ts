@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ['', '/about', '/services', '/explore', '/grimoire', '/contact',
+  const pages = ['', '/about', '/services', '/tarot-readings', '/explore', '/grimoire', '/contact',
     '/birth-chart', '/chakras', '/reviews', '/support', '/tiktok-live', '/privacy-policy', '/terms-of-service'];
   const articles = fs.readdirSync(path.join(process.cwd(), 'content/grimoire'))
     .filter(file => file.endsWith('.mdx'))

@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { usePayment } from '@/components/ui/PaymentProvider';
 import { Service } from '@/data/services';
 
-export default function ServiceDetailContent({ service }: { service: Service }) {
+export default function ServiceDetailContent({ service, topic }: {
+  service: Service;
+  topic?: { question: string; answer: string };
+}) {
   const openPayment = usePayment();
   return (
     <div className="relative pt-32 pb-20 px-4 w-full min-h-screen">
@@ -52,6 +55,10 @@ export default function ServiceDetailContent({ service }: { service: Service }) 
                   {service.whatToExpect}
                 </p>
               </section>
+              {topic && <section>
+                <h2 className="font-arcane text-2xl text-gold mb-4">{topic.question}</h2>
+                <p className="font-celestial text-lg text-text leading-relaxed">{topic.answer}</p>
+              </section>}
             </div>
 
             {/* Right Column: Logistics */}

@@ -21,7 +21,7 @@ export default function SanctuaryServices({ services }: { services: Service[] })
     <header className={styles.opening}>
       <p className="eyebrow">The offerings</p><h1>Services</h1>
       <p className={styles.subtitle}>Readings · Healings · Journeys</p>
-      <p>Preparing for your first session? Explore <Link className="underline" href="/grimoire/questions-to-ask-tarot">questions to ask in a tarot reading</Link> or learn <Link className="underline" href="/grimoire/first-energy-healing-session">what to expect from energy healing</Link>.</p>
+      <p>Looking for <Link className="underline" href="/tarot-readings">tarot readings</Link> or curious about <Link className="underline" href="/grimoire/first-energy-healing-session">spiritual energy healing</Link>? Explore the options below. Online sessions take place on Zoom.</p>
     </header>
     <div className={styles.content}>
       <ChakraPaths />
